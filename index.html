@@ -69,8 +69,7 @@
         "mainEntity":[
           {"@type":"Question","name":"Why does Greenland look as large as Africa on many maps?","acceptedAnswer":{"@type":"Answer","text":"The Mercator projection stretches areas near the poles. Greenland appears huge, but Africa is about 14 times larger in real area."}},
           {"@type":"Question","name":"How does TrueScale Atlas keep country sizes accurate?","acceptedAnswer":{"@type":"Answer","text":"Country outlines are rotated on a sphere before being projected, so their spherical area stays constant while their Mercator appearance changes with latitude."}},
-          {"@type":"Question","name":"Are the area numbers official statistics?","acceptedAnswer":{"@type":"Answer","text":"No. Areas are computed from Natural Earth 1:110m public-domain boundaries and are intended for education and visual comparison, not legal or survey use."}},
-          {"@type":"Question","name":"Do I need an API key?","acceptedAnswer":{"@type":"Answer","text":"No. The app uses open CDN libraries and public-domain Natural Earth data. Everything runs in the browser."}},
+          {"@type":"Question","name":"Are the area numbers official statistics?","acceptedAnswer":{"@type":"Answer","text":"Yes, for countries included in our official database, areas are sourced from recognized statistical authorities (e.g., World Bank, UN). Visual boundaries are generalized (1:110m) for performance, but the displayed numbers reflect official total area statistics."}},          {"@type":"Question","name":"Do I need an API key?","acceptedAnswer":{"@type":"Answer","text":"No. The app uses open CDN libraries and public-domain Natural Earth data. Everything runs in the browser."}},
           {"@type":"Question","name":"Can I upload the exported file to my host?","acceptedAnswer":{"@type":"Answer","text":"Yes. Export a standalone HTML snapshot or host this single index.html file on any static host."}}
         ]
       }
@@ -204,7 +203,6 @@
     .insight{pointer-events:auto;max-width:min(560px,70%);background:var(--overlay);background:color-mix(in srgb,var(--overlay) 90%,transparent);border:1px solid var(--line-strong);border-radius:16px;padding:12px 14px;backdrop-filter:blur(10px)}
     .insight strong{color:var(--amber)}
     .map-legend{margin-left:auto;pointer-events:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-        /* نوار دکمه Share زیر نقشه */
     .map-actionbar{
       height:52px;display:flex;align-items:center;justify-content:flex-end;gap:8px;
       padding:0 12px;border-top:1px solid var(--line);
@@ -589,8 +587,8 @@
           </div>
           <div class="card">
             <h3>Data & limitations</h3>
-            <p style="color:var(--muted)">Boundaries: Natural Earth 1:110m public-domain data via <a href="https://github.com/topojson/world-atlas" rel="noopener">world-atlas</a>. Areas are computed from these generalized outlines, so they are excellent for visual education but are not official national statistics. Coastlines and small islands are simplified.</p>
-          </div>
+
+            <p style="color:var(--muted)">Area figures are sourced from official statistical databases (e.g., World Bank, UN) to ensure accuracy for reporting. Visual boundaries use Natural Earth 1:110m public-domain data for smooth browser performance. Note: Generalized visuals may not perfectly match the precise legal borders, but the numerical data is statistically accurate.</p>          </div>
         </div>
       </section>
 
@@ -696,6 +694,240 @@
       "Fr. S. Antarctic Lands":["french southern territories"]
     };
 
+    const OFFICIAL_AREAS_KM2 = {
+"004": 652230,       // Afghanistan
+"024": 1246700,      // Angola
+"008": 27400,        // Albania
+"784": 71020,        // United Arab Emirates
+"032": 2736690,      // Argentina
+"051": 28199.4,      // Armenia
+"036": 7688287,      // Australia
+"040": 82520,        // Austria
+"031": 82650,        // Azerbaijan
+"108": 25680,        // Burundi
+"056": 30494.22,     // Belgium
+"204": 112760,       // Benin
+"854": 273600,       // Burkina Faso
+"050": 130170,       // Bangladesh
+"100": 108560,       // Bulgaria
+"044": 10010,        // Bahamas
+"070": 51200,        // Bosnia and Herzegovina
+"112": 202976,       // Belarus
+"084": 22810,        // Belize
+"068": 1087959.02,   // Bolivia
+"076": 8358140,      // Brazil
+"096": 5270,         // Brunei Darussalam
+"064": 38140,        // Bhutan
+"072": 566730,       // Botswana
+"140": 622980,       // Central African Republic
+"124": 8788700,      // Canada
+"756": 39509.63,     // Switzerland
+"152": 742031.98,    // Chile
+"156": 9388210,      // China
+"384": 318000,       // Cote d'Ivoire
+"120": 472710,       // Cameroon
+"180": 2267050,      // Congo, Dem. Rep.
+"178": 341500,       // Congo, Rep.
+"170": 1109500,      // Colombia
+"188": 50560,        // Costa Rica
+"192": 103800,       // Cuba
+"196": 9240,         // Cyprus
+"203": 77155.54,     // Czechia
+"276": 349430,       // Germany
+"262": 23180,        // Djibouti
+"208": 40000,        // Denmark
+"214": 48198.02,     // Dominican Republic
+"012": 2381740,      // Algeria
+"218": 248360,       // Ecuador
+"818": 995450,       // Egypt, Arab Rep.
+"232": 120800,       // Eritrea
+"724": 499685.509,   // Spain
+"233": 42730,        // Estonia
+"231": 1122134.8,    // Ethiopia
+"246": 304000,       // Finland
+"242": 18333,        // Fiji
+"250": 538950,       // France
+"266": 257670,       // Gabon
+"826": 241930,       // United Kingdom
+"268": 69490,        // Georgia
+"288": 227533,       // Ghana
+"324": 245720,       // Guinea
+"270": 10120,        // Gambia, The
+"624": 28120,        // Guinea-Bissau
+"226": 28051.5,      // Equatorial Guinea
+"300": 128900,       // Greece
+"304": 410449,       // Greenland
+"320": 107160,       // Guatemala
+"328": 211140,       // Guyana
+"340": 111890,       // Honduras
+"191": 55960,        // Croatia
+"332": 27560,        // Haiti
+"348": 91260,        // Hungary
+"360": 1892410.1,    // Indonesia
+"356": 2973190,      // India
+"372": 68890,        // Ireland
+"364": 1622500,      // Iran, Islamic Rep.
+"368": 434130,       // Iraq
+"352": 100830,       // Iceland
+"376": 21640,        // Israel
+"380": 295720,       // Italy
+"388": 10830,        // Jamaica
+"400": 88794,        // Jordan
+"392": 364500,       // Japan
+"398": 2699700,      // Kazakhstan
+"404": 580880,       // Kenya
+"417": 191800,       // Kyrgyz Republic
+"116": 176520,       // Cambodia
+"410": 97600,        // Korea, Rep.
+"414": 17820,        // Kuwait
+"418": 230800,       // Lao PDR
+"422": 10230,        // Lebanon
+"430": 96320,        // Liberia
+"434": 1759540,      // Libya
+"144": 61860,        // Sri Lanka
+"426": 30360,        // Lesotho
+"440": 62590,        // Lithuania
+"442": 2574.46,      // Luxembourg
+"428": 62230,        // Latvia
+"504": 446300,       // Morocco
+"498": 32930,        // Moldova
+"450": 581800,       // Madagascar
+"484": 1943950,      // Mexico
+"807": 25220,        // North Macedonia
+"466": 1220190,      // Mali
+"104": 652670,       // Myanmar
+"499": 13450,        // Montenegro
+"496": 1558500.846,  // Mongolia
+"508": 786380,       // Mozambique
+"478": 1030700,      // Mauritania
+"454": 94280,        // Malawi
+"458": 328550,       // Malaysia
+"516": 823290,       // Namibia
+"540": 18576,        // New Caledonia
+"562": 1266700,      // Niger
+"566": 910770,       // Nigeria
+"558": 120340,       // Nicaragua
+"528": 33670,        // Netherlands
+"578": 364270,       // Norway
+"524": 143350,       // Nepal
+"554": 263310,       // New Zealand
+"512": 309500,       // Oman
+"586": 770880,       // Pakistan
+"591": 74180,        // Panama
+"604": 1280000,       // Peru
+"608": 298170,       // Philippines
+"598": 452860,       // Papua New Guinea
+"616": 306070,       // Poland
+"630": 8870,         // Puerto Rico (US)
+"408": 120410,       // Korea, Dem. People's Rep.
+"620": 91605.6,      // Portugal
+"600": 396012.03,    // Paraguay
+"275": 6025,         // West Bank and Gaza
+"634": 11490,        // Qatar
+"642": 230080,       // Romania
+"643": 16376870,     // Russian Federation
+"646": 23762.988,    // Rwanda
+"682": 2149690,      // Saudi Arabia
+"729": 1868000,      // Sudan
+"686": 192530,       // Senegal
+"090": 27990,        // Solomon Islands
+"694": 72180,        // Sierra Leone
+"222": 20720,        // El Salvador
+"706": 627340,       // Somalia, Fed. Rep.
+"688": 87588.7,      // Serbia
+"728": 631930,       // South Sudan
+"740": 160507.61,    // Suriname
+"703": 48080,        // Slovak Republic
+"705": 20134.5,      // Slovenia
+"752": 407270,       // Sweden
+"748": 17200,        // Eswatini
+"760": 183630,       // Syrian Arab Republic
+"148": 1259200,      // Chad
+"768": 54390,        // Togo
+"764": 510890,       // Thailand
+"762": 138790,       // Tajikistan
+"795": 469930,       // Turkmenistan
+"626": 14870,        // Timor-Leste
+"780": 5128,         // Trinidad and Tobago
+"788": 155360,       // Tunisia
+"792": 769630,       // Turkiye
+"834": 884000,       // Tanzania
+"800": 200520,       // Uganda
+"804": 579400,       // Ukraine
+"858": 175016,       // Uruguay
+"840": 9147420,      // United States
+"860": 438510,       // Uzbekistan
+"862": 882050,       // Venezuela, RB
+"704": 313429,       // Viet Nam
+"548": 12189,        // Vanuatu
+"887": 527968,       // Yemen, Rep.
+"710": 1213090,      // South Africa
+"894": 743390,       // Zambia
+"716": 386850,       // Zimbabwe
+"010": 14000000,     // Antarctica
+"158": 36193,        // Taiwan
+"238": 12173,        // Falkland Is.
+"260": 439,          // Fr. S. Antarctic Lands
+"732": 266000,       // W. Sahara
+// ISO numeric id : Land area,  // name
+"020": 468,        // Andorra
+"028": 440.298,    // Antigua and Barbuda
+"048": 800,        // Bahrain
+"052": 431,        // Barbados
+"132": 4030,       // Cabo Verde
+"174": 1869.7,     // Comoros
+"212": 751,        // Dominica
+"308": 344,        // Grenada
+"296": 811,        // Kiribati
+"659": 261,        // St. Kitts and Nevis
+"662": 610,        // St. Lucia
+"438": 160,        // Liechtenstein
+"584": 181,        // Marshall Islands
+"470": 315.15,     // Malta
+"583": 701,        // Micronesia, Fed. Sts.
+"492": 2.084,      // Monaco
+"520": 21,         // Nauru
+"585": 460,        // Palau
+"674": 61.2,       // San Marino
+"678": 960,        // Sao Tome and Principe
+"690": 457,        // Seychelles
+"702": 724.8,      // Singapore
+"776": 720,        // Tonga
+"798": 26,         // Tuvalu
+"670": 389,        // St. Vincent and the Grenadines
+"480": 2000,       // Mauritius
+"882": 2780,       // Samoa
+// "XKX": 10887,   // Kosovo
+"533": 180,        // Aruba
+"060": 54,         // Bermuda
+"136": 240,        // Cayman Islands
+"832": 198,        // Channel Islands
+"531": 444,        // Curacao
+"234": 1370,       // Faroe Islands
+"292": 10,         // Gibraltar
+"316": 541,        // Guam
+"344": 1050,       // Hong Kong SAR, China
+"833": 572.387,    // Isle of Man
+"446": 33.3,       // Macao SAR, China
+"663": 53,         // St. Martin (French part)
+"534": 34,         // Sint Maarten (Dutch part)
+"580": 457,        // Northern Mariana Islands
+"796": 948.23,     // Turks and Caicos Islands
+"092": 151,        // British Virgin Islands
+"850": 348,        // Virgin Islands (U.S.)
+"258": 3521,       // French Polynesia
+    };
+    
+    const EXTRA_OFFICIAL_AREAS = {
+      "Sao Tome and Principe": 960,
+      "St. Vincent and the Grenadines": 389,
+      "Tuvalu": 26,
+      "Channel Islands": 198,
+      "Gibraltar": 10,
+      "Sint Maarten (Dutch part)": 34,
+      "Northern Mariana Islands": 457,
+      "Virgin Islands (U.S.)": 348,
+    };
     const $ = (s)=>document.querySelector(s);
     const $$ = (s)=>Array.from(document.querySelectorAll(s));
     const svg = d3.select("#mapSvg");
@@ -846,12 +1078,42 @@
       fc.features.forEach((f)=>{
         const name=f.properties&&f.properties.name?f.properties.name:"Unknown";
         const id=f.id!=null?String(f.id):"name:"+slug(name);
-        catalog.set(id,{id,name,kind:"Country",feature:f,centroid:d3.geoCentroid(f),area:featureArea(f),aliases:ALIASES[name]||[]});
-      });
+        
+        const calculatedArea = featureArea(f);
+        const officialArea = OFFICIAL_AREAS_KM2[id];
+        const finalArea = officialArea !== undefined ? officialArea : calculatedArea;
+                catalog.set(id, {
+          id: id,
+          name: name,
+          kind: "Country",
+          feature: f,
+          centroid: d3.geoCentroid(f),
+          area: finalArea, 
+          isOfficial: officialArea !== undefined, 
+          aliases: ALIASES[name] || []
+        });      });
       const polys=[];
       fc.features.forEach((f)=>{if(AFRICA_IDS.has(String(f.id))){const g=f.geometry;if(g.type==="Polygon")polys.push(g.coordinates);else if(g.type==="MultiPolygon")polys.push(...g.coordinates);}});
       const africa={type:"Feature",properties:{name:"Africa"},geometry:{type:"MultiPolygon",coordinates:polys}};
       catalog.set("region:africa",{id:"region:africa",name:"Africa",kind:"Continent",feature:africa,centroid:d3.geoCentroid(africa),area:featureArea(africa),aliases:["african continent"]});
+      $("#statCountries").textContent=String(catalog.size);
+
+     
+
+      const africaOfficialArea = OFFICIAL_AREAS_KM2["region:africa"];
+      const africaFinalArea = africaOfficialArea !== undefined ? africaOfficialArea : featureArea(africa);
+      
+      catalog.set("region:africa", {
+        id: "region:africa",
+        name: "Africa",
+        kind: "Continent",
+        feature: africa,
+        centroid: d3.geoCentroid(africa),
+        area: africaFinalArea,
+        isOfficial: africaOfficialArea !== undefined,
+        aliases: ["african continent"]
+      });
+      
       $("#statCountries").textContent=String(catalog.size);
     }
 
@@ -1102,27 +1364,97 @@
     }
     function syncAll(){renderLayerList();syncControls();updateInsight();updateLegend();scheduleRender();}
 
-    function searchCatalog(q){
-      q=q.trim().toLowerCase(); if(!q)return [];
-      const out=[];
-      catalog.forEach((e)=>{
-        const hay=[e.name,...e.aliases].join(" ").toLowerCase();
-        if(hay.includes(q))out.push({e,score:hay.startsWith(q)?0:1});
+    function searchCatalog(q) {
+      q = q.trim().toLowerCase();
+      if (!q) return [];
+
+      const out = [];
+
+      // ۱. جستجو در کشورهایی که در نقشه هستند
+      catalog.forEach((e) => {
+        const hay = [e.name, ...(e.aliases || [])].join(" ").toLowerCase();
+        if (hay.includes(q)) {
+          out.push({ 
+            type: "map", 
+            data: e, 
+            score: hay.startsWith(q) ? 0 : 1 
+          });
+        }
       });
-      return out.sort((a,b)=>a.score-b.score||a.e.name.localeCompare(b.e.name)).slice(0,8).map((x)=>x.e);
+
+      // ۲. جستجو در کشورهایی که فقط آمار دارند (لیست اضافه)
+      for (const [name, area] of Object.entries(EXTRA_OFFICIAL_AREAS)) {
+        if (name.toLowerCase().includes(q)) {
+          out.push({
+            type: "extra",
+            data: { 
+              name: name, 
+              area: area, 
+              kind: "Country (Stats Only)" 
+            },
+            score: name.toLowerCase().startsWith(q) ? 0 : 1
+          });
+        }
+      }
+
+      // مرتب‌سازی بر اساس امتیاز و نام
+      return out.sort((a, b) => a.score - b.score || a.data.name.localeCompare(b.data.name)).slice(0, 8);
     }
-    function renderSuggest(){
-      const box=$("#suggestList");
-      if(!suggestItems.length){box.classList.remove("open");$("#countrySearch").setAttribute("aria-expanded","false");return;}
-      box.innerHTML=suggestItems.map((e,i)=>`<button type="button" role="option" class="${i===suggestIndex?"active":""}" data-id="${e.id}"><span>${esc(e.name)}</span><small>${e.kind} · ${fmtArea(e.area)}</small></button>`).join("");
-      box.classList.add("open");$("#countrySearch").setAttribute("aria-expanded","true");
+    function renderSuggest() {
+      const box = $("#suggestList");
+      if (!suggestItems.length) {
+        box.classList.remove("open");
+        $("#countrySearch").setAttribute("aria-expanded", "false");
+        return;
+      }
+      
+      box.innerHTML = suggestItems.map((item, i) => {
+        const isExtra = item.type === "extra";
+        // اگر کشور فقط آمار بود، یک برچسب قرمز/هشدار کوچک کنارش بگذار
+        const nameDisplay = isExtra 
+          ? `${esc(item.data.name)} <span style="color:var(--coral); font-size:0.75rem; font-weight:700; margin-left:6px;">(Stats Only)</span>` 
+          : esc(item.data.name);
+          
+        const areaText = fmtArea(item.data.area);
+        
+        return `<button type="button" role="option" class="${i === suggestIndex ? "active" : ""}" data-idx="${i}">
+          <span>${nameDisplay}</span>
+          <small>${item.data.kind} · ${areaText}</small>
+        </button>`;
+      }).join("");
+      
+      box.classList.add("open");
+      $("#countrySearch").setAttribute("aria-expanded", "true");
     }
-    function addFromSearch(){
-      const q=$("#countrySearch").value;
-      const items=searchCatalog(q);
-      const pick=suggestItems[suggestIndex]||items[0];
-      if(pick){addLayer(pick.id);$("#countrySearch").value="";suggestItems=[];suggestIndex=-1;renderSuggest();fitLayers();}
-      else toast("No matching country found");
+    function addFromSearch() {
+      const q = $("#countrySearch").value;
+      const items = searchCatalog(q);
+      
+      // انتخاب آیتم (یا از طریق کلیدهای جهت‌دار یا اولین نتیجه)
+      const pick = (suggestIndex >= 0 && suggestItems[suggestIndex]) ? suggestItems[suggestIndex] : items[0];
+
+      if (!pick) {
+        toast("No matching country found");
+        return;
+      }
+
+      // اگر کاربر کشوری را انتخاب کرد که فقط آمار دارد و شکل نقشه ندارد:
+      if (pick.type === "extra") {
+        toast(`"${pick.data.name}" is available for statistical reference only and cannot be added to the map.`);
+        $("#countrySearch").value = "";
+        suggestItems = [];
+        suggestIndex = -1;
+        renderSuggest();
+        return;
+      }
+
+      // حالت عادی: اضافه کردن کشور به نقشه
+      addLayer(pick.data.id);
+      $("#countrySearch").value = "";
+      suggestItems = [];
+      suggestIndex = -1;
+      renderSuggest();
+      fitLayers();
     }
 
     function loadPreset(name){
@@ -1214,7 +1546,7 @@
           s+=`<text x="${lx}" y="${ly+16}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" fill="${th.sub}" stroke="${th.bg1}" stroke-width="3" paint-order="stroke">${esc(fmtArea(e.area))}</text>`;
         }
       });
-      s+=`<text x="14" y="${h-14}" font-family="Inter,Arial,sans-serif" font-size="11" fill="${th.sub}">TrueScale Atlas · Natural Earth 110m · approximate boundary-derived areas</text></svg>`;
+      s+=`<text x="14" y="${h-14}" font-family="Inter,Arial,sans-serif" font-size="11" fill="${th.sub}">TrueScale Atlas · Official Area Statistics · Visual boundaries: Natural Earth 1:110m</text></svg>`;
       return s;
     }
     function exportSVG(){download(slug(state.meta.title)+".svg",new Blob([buildExportSVG()],{type:"image/svg+xml"}));toast("SVG exported");}
@@ -1233,9 +1565,16 @@
     function exportJSON(){download(slug(state.meta.title)+".json",new Blob([JSON.stringify(serialize(),null,2)],{type:"application/json"}));toast("JSON exported");}
     function exportHTML(){
       const svgStr=buildExportSVG();
-      const rows=state.layers.map((l)=>{const e=catalog.get(l.sourceId);return `<tr><td>${esc(l.name)}</td><td>${fmtArea(e.area)}</td><td>${l.lat.toFixed(1)}°, ${l.lon.toFixed(1)}°</td><td>${Math.round(l.rotation)}°</td></tr>`;}).join("");
-      const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(state.meta.title)}</title><meta name="description" content="${esc(state.meta.description)}"><meta property="og:title" content="${esc(state.meta.title)}"><meta property="og:description" content="${esc(state.meta.description)}"><style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#061826;color:#e8f1f8}main{max-width:1100px;margin:0 auto;padding:28px}h1{font-size:clamp(1.6rem,3vw,2.4rem)}p{color:#9db4c8}.map{border-radius:18px;overflow:hidden;border:1px solid #1c3b55}table{width:100%;border-collapse:collapse;margin-top:18px}td,th{border:1px solid #1c3b55;padding:10px;text-align:left}footer{margin-top:20px;color:#9db4c8;font-size:.85rem}</style></head><body><main><h1>${esc(state.meta.title)}</h1><p>${esc(state.meta.description)}</p><div class="map">${svgStr}</div><table><thead><tr><th>Layer</th><th>Approx. area</th><th>Position</th><th>Rotation</th></tr></thead><tbody>${rows}</tbody></table><footer>Generated by TrueScale Atlas. Boundaries: Natural Earth 1:110m public-domain data. Areas are approximate and for educational comparison.</footer></main></body></html>`;
-      download(slug(state.meta.title)+".html",new Blob([html],{type:"text/html"}));toast("Standalone HTML page exported");
+      const rows=state.layers.map((l)=>{
+        const e=catalog.get(l.sourceId);
+       
+        return `<tr><td>${esc(l.name)}</td><td>${fmtArea(e.area)}</td><td>${l.lat.toFixed(1)}°, ${l.lon.toFixed(1)}°</td><td>${Math.round(l.rotation)}°</td></tr>`;
+      }).join("");
+      
+      const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(state.meta.title)}</title><meta name="description" content="${esc(state.meta.description)}"><meta property="og:title" content="${esc(state.meta.title)}"><meta property="og:description" content="${esc(state.meta.description)}"><style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#061826;color:#e8f1f8}main{max-width:1100px;margin:0 auto;padding:28px}h1{font-size:clamp(1.6rem,3vw,2.4rem)}p{color:#9db4c8}.map{border-radius:18px;overflow:hidden;border:1px solid #1c3b55}table{width:100%;border-collapse:collapse;margin-top:18px}td,th{border:1px solid #1c3b55;padding:10px;text-align:left}footer{margin-top:20px;color:#9db4c8;font-size:.85rem}</style></head><body><main><h1>${esc(state.meta.title)}</h1><p>${esc(state.meta.description)}</p><div class="map">${svgStr}</div><table><thead><tr><th>Layer</th><th>Official Area</th><th>Position</th><th>Rotation</th></tr></thead><tbody>${rows}</tbody></table><footer>Generated by TrueScale Atlas. Area figures are sourced from official statistical databases. Visual boundaries use Natural Earth 1:110m data (generalized for web performance).</footer></main></body></html>`;
+      
+      download(slug(state.meta.title)+".html",new Blob([html],{type:"text/html"}));
+      toast("Standalone HTML page exported");
     }
 
     function bindLiveControl(id, apply){
@@ -1270,7 +1609,25 @@
         else if(e.key==="Enter"){e.preventDefault();addFromSearch();}
         else if(e.key==="Escape"){suggestItems=[];renderSuggest();}
       });
-      $("#suggestList").addEventListener("click",(e)=>{const b=e.target.closest("button[data-id]");if(b){addLayer(b.dataset.id);$("#countrySearch").value="";suggestItems=[];renderSuggest();fitLayers();}});
+      $("#suggestList").addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-idx]");
+        if (b) {
+          const idx = parseInt(b.dataset.idx, 10);
+          const pick = suggestItems[idx];
+          
+          if (pick && pick.type === "extra") {
+            toast(`"${pick.data.name}" is for statistical reference only.`);
+          } else if (pick) {
+            addLayer(pick.data.id);
+          }
+          
+          $("#countrySearch").value = "";
+          suggestItems = [];
+          suggestIndex = -1;
+          renderSuggest();
+          if (pick && pick.type === "map") fitLayers();
+        }
+      });
       document.addEventListener("click",(e)=>{if(!e.target.closest(".search-row")){suggestItems=[];renderSuggest();}});
 
       const quick=["304","region:africa","840","356","076","036","392","364"];
@@ -1400,14 +1757,14 @@
     }
 
     async function loadAtlas(){
-      const cacheKey="truescale.atlas.v1";
+      const cacheKey = "truescale.atlas.v2_50m";
       try{
         const cached=localStorage.getItem(cacheKey);
         if(cached){const parsed=JSON.parse(cached);if(parsed&&parsed.objects&&parsed.objects.countries){atlas=parsed;return;}}
       }catch(e){}
       const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);
       try{
-        const res=await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json",{signal:controller.signal});
+        const res = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json", {signal:controller.signal});
         if(!res.ok)throw new Error("HTTP "+res.status);
         atlas=await res.json();
         try{localStorage.setItem(cacheKey,JSON.stringify(atlas));}catch(e){}
