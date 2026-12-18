@@ -70,7 +70,7 @@
           {"@type":"Question","name":"Why does Greenland look as large as Africa on many maps?","acceptedAnswer":{"@type":"Answer","text":"The Mercator projection stretches areas near the poles. Greenland appears huge, but Africa is about 14 times larger in real area."}},
           {"@type":"Question","name":"How does TrueScale Atlas keep country sizes accurate?","acceptedAnswer":{"@type":"Answer","text":"Country outlines are rotated on a sphere before being projected, so their spherical area stays constant while their Mercator appearance changes with latitude."}},
           {"@type":"Question","name":"Are the area numbers official statistics?","acceptedAnswer":{"@type":"Answer","text":"Yes, for countries included in our official database, areas are sourced from recognized statistical authorities (e.g., World Bank, UN). Visual boundaries are generalized (1:110m) for performance, but the displayed numbers reflect official total area statistics."}},          {"@type":"Question","name":"Do I need an API key?","acceptedAnswer":{"@type":"Answer","text":"No. The app uses open CDN libraries and public-domain Natural Earth data. Everything runs in the browser."}},
-          {"@type":"Question","name":"Can I upload the exported file to my host?","acceptedAnswer":{"@type":"Answer","text":"Yes. Export a standalone HTML snapshot or host this single index.html file on any static host."}}
+          {"@type":"Question","name":"Can I upload the exported file to my host?","acceptedAnswer":{"@type":"Answer","text":"Yes. Export a standalone HTML snapshot or host this single index file on any static host."}}
         ]
       }
     ]
@@ -363,8 +363,8 @@
     </a>
     <nav class="nav" aria-label="Primary">
       <a href="https://truescaleatlas.com" data-nav="map" aria-current="page">map</a>
-      <a href="compare.html" data-nav="comparisons">Comparisons</a>
-      <a href="method.html" data-nav="method">Method</a>
+      <a href="compare" data-nav="comparisons">Comparisons</a>
+      <a href="method" data-nav="method">Method</a>
       <a href="#faq" data-nav="faq">FAQ</a>
       <a class="btn btn-primary btn-sm" href="#explorer">Start comparing</a>
       <button class="btn btn-icon nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
@@ -377,8 +377,8 @@
   <div class="mobile-nav" id="mobileNav" hidden>
     <nav aria-label="Mobile primary">
       <a class="mnav-link" href="https://truescaleatlas.com" aria-current="page">map <small>True-size world map</small></a>
-      <a class="mnav-link" href="compare.html">Comparisons <small>Curated match-ups</small></a>
-      <a class="mnav-link" href="method.html">Method <small>Geometry &amp; data</small></a>
+      <a class="mnav-link" href="compare">Comparisons <small>Curated match-ups</small></a>
+      <a class="mnav-link" href="method">Method <small>Geometry &amp; data</small></a>
       <a class="mnav-link" href="#faq">FAQ <small>Plain answers</small></a>
     </nav>
     <a class="btn btn-primary" href="#explorer">Start comparing</a>
@@ -601,7 +601,7 @@
         <details><summary>How does TrueScale Atlas keep country sizes accurate?</summary><p>Country outlines are rotated on a sphere before projection, so their spherical area stays constant while their Mercator appearance changes with latitude.</p></details>
         <details><summary>Are the area numbers official statistics?</summary><p>No. They are computed from Natural Earth 1:110m boundaries and are intended for education and visual comparison, not legal or survey use.</p></details>
         <details><summary>Do I need an API key or backend?</summary><p>No. Libraries and data load from public CDNs, and all interaction, saving, and exporting happens in your browser.</p></details>
-        <details><summary>Can I upload the exported file to my host?</summary><p>Yes. Use “HTML page” to download a standalone snapshot, or host this single index.html file on any static host such as GitHub Pages, Netlify, Cloudflare Pages, or shared hosting.</p></details>
+        <details><summary>Can I upload the exported file to my host?</summary><p>Yes. Use “HTML page” to download a standalone snapshot, or host this single index file on any static host such as GitHub Pages, Netlify, Cloudflare Pages, or shared hosting.</p></details>
       </section>
     </div>
   </main>
@@ -633,11 +633,11 @@
       </div>
       <nav class="footer-links" aria-label="Footer">
         <a href="https://truescaleatlas.com">map</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="method.html">Method</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+        <a href="privacy">Privacy</a>
+        <a href="terms">Terms</a>
+        <a href="method">Method</a>
+        <a href="about">About</a>
+        <a href="contact">Contact</a>
       </nav>
     </div>
     <div class="wrap footer-bottom">
@@ -1573,7 +1573,7 @@
       
       const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(state.meta.title)}</title><meta name="description" content="${esc(state.meta.description)}"><meta property="og:title" content="${esc(state.meta.title)}"><meta property="og:description" content="${esc(state.meta.description)}"><style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#061826;color:#e8f1f8}main{max-width:1100px;margin:0 auto;padding:28px}h1{font-size:clamp(1.6rem,3vw,2.4rem)}p{color:#9db4c8}.map{border-radius:18px;overflow:hidden;border:1px solid #1c3b55}table{width:100%;border-collapse:collapse;margin-top:18px}td,th{border:1px solid #1c3b55;padding:10px;text-align:left}footer{margin-top:20px;color:#9db4c8;font-size:.85rem}</style></head><body><main><h1>${esc(state.meta.title)}</h1><p>${esc(state.meta.description)}</p><div class="map">${svgStr}</div><table><thead><tr><th>Layer</th><th>Official Area</th><th>Position</th><th>Rotation</th></tr></thead><tbody>${rows}</tbody></table><footer>Generated by TrueScale Atlas. Area figures are sourced from official statistical databases. Visual boundaries use Natural Earth 1:110m data (generalized for web performance).</footer></main></body></html>`;
       
-      download(slug(state.meta.title)+".html",new Blob([html],{type:"text/html"}));
+      download(slug(state.meta.title)+"",new Blob([html],{type:"text/html"}));
       toast("Standalone HTML page exported");
     }
 
