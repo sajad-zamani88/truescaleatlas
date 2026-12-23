@@ -34,7 +34,7 @@
 <meta name="DC.type" scheme="DCTERMS.DCMIType" content="InteractiveResource" />
 <meta name="DC.format" scheme="DCTERMS.IMT" content="text/html" />
 <meta name="DC.identifier" scheme="DCTERMS.URI" content="https://truescaleatlas.com/" />
-<meta name="DC.source" content="Natural Earth 1:110m geographic data distributed through the world-atlas package." />
+<meta name="DC.source" content="Natural Earth 1:50m geographic data distributed through the world-atlas package." />
 <meta name="DC.language" content="en" />
 <meta name="DC.rights" content="Geographic boundary data from Natural Earth are in the public domain. Other website content and materials are subject to their respective rights." />
 <!-- ===== End Dublin Core Metadata ===== -->
@@ -69,8 +69,7 @@
         "mainEntity":[
           {"@type":"Question","name":"Why does Greenland look as large as Africa on many maps?","acceptedAnswer":{"@type":"Answer","text":"The Mercator projection stretches areas near the poles. Greenland appears huge, but Africa is about 14 times larger in real area."}},
           {"@type":"Question","name":"How does TrueScale Atlas keep country sizes accurate?","acceptedAnswer":{"@type":"Answer","text":"Country outlines are rotated on a sphere before being projected, so their spherical area stays constant while their Mercator appearance changes with latitude."}},
-          {"@type":"Question","name":"Are the area numbers official statistics?","acceptedAnswer":{"@type":"Answer","text":"Yes, for countries included in our official database, areas are sourced from recognized statistical authorities (e.g., World Bank, UN). Visual boundaries are generalized (1:110m) for performance, but the displayed numbers reflect official total area statistics."}},          {"@type":"Question","name":"Do I need an API key?","acceptedAnswer":{"@type":"Answer","text":"No. The app uses open CDN libraries and public-domain Natural Earth data. Everything runs in the browser."}},
-          {"@type":"Question","name":"Can I upload the exported file to my host?","acceptedAnswer":{"@type":"Answer","text":"Yes. Export a standalone HTML snapshot or host this single index file on any static host."}}
+          {"@type":"Question","name":"Are the area numbers official statistics?","acceptedAnswer":{"@type":"Answer","text":"Yes, for countries included in our official database, areas are sourced from recognized statistical authorities (e.g., World Bank, UN). Visual boundaries are generalized (1:110m) for performance, but the displayed numbers reflect official total area statistics."}}{"@type":"Question","name":"Are the area numbers official statistics?","acceptedAnswer":{"@type":"Answer","text":"The headline numbers are official total areas (land plus inland water), from the CIA World Factbook, UN Statistics and Statistics Greenland. The map draws generalized Natural Earth 1:50m boundaries, so the spherical area computed from a shape can differ slightly from the official total. For places without an official entry, the tool shows the boundary-computed area. Figures are for education and visual comparison, not legal or survey use."}}          {"@type":"Question","name":"Can I upload the exported file to my host?","acceptedAnswer":{"@type":"Answer","text":"Yes. Export a standalone HTML snapshot or host this single index file on any static host."}}
         ]
       }
     ]
@@ -588,7 +587,7 @@
           <div class="card">
             <h3>Data & limitations</h3>
 
-            <p style="color:var(--muted)">Headline area figures are official total areas (including ice sheets and inland water), sourced from the CIA World Factbook, UN Statistics and Statistics Greenland. Visual boundaries use Natural Earth 1:110m public-domain data for smooth browser performance. Because those boundaries are generalized, the spherical area computed from them can differ slightly from the official total (e.g., Greenland: 2,190,196 km² computed vs 2,166,086 km² official). Figures are intended for education and visual comparison, not legal or survey use.</p>          </div>
+            <p style="color:var(--muted)">Headline area figures are official total areas (land plus inland water, including ice sheets), sourced from the CIA World Factbook, UN Statistics and Statistics Greenland — the standard convention for country size. Visual boundaries use Natural Earth 1:50m public-domain data. Because those boundaries are generalized, the spherical area computed from them can differ slightly from the official total (e.g., Greenland: 2,154,819 km² computed vs 2,166,086 km² official). For a few countries (e.g., the United States) the published total also includes territorial sea, which the coastline outline does not draw. Figures are intended for education and visual comparison, not legal or survey use.</p>         </div>
         </div>
       </section>
 
@@ -599,7 +598,7 @@
         </div>
         <details open><summary>Why does Greenland look as large as Africa on many maps?</summary><p>Mercator stretches areas near the poles. Greenland appears huge, but Africa is about 14 times larger in real area.</p></details>
         <details><summary>How does TrueScale Atlas keep country sizes accurate?</summary><p>Country outlines are rotated on a sphere before projection, so their spherical area stays constant while their Mercator appearance changes with latitude.</p></details>
-        <details><summary>Are the area numbers official statistics?</summary><p>No. They are computed from Natural Earth 1:110m boundaries and are intended for education and visual comparison, not legal or survey use.</p></details>
+        <details><summary>Are the area numbers official statistics?</summary><p>The headline numbers are official total areas (land plus inland water), from the CIA World Factbook, UN Statistics and Statistics Greenland. The map draws generalized Natural Earth 1:50m boundaries, so the spherical area computed from a shape can differ slightly from the official total. For places without an official entry, the tool shows the boundary-computed area. Figures are for education and visual comparison, not legal or survey use.</p></details>
         <details><summary>Do I need an API key or backend?</summary><p>No. Libraries and data load from public CDNs, and all interaction, saving, and exporting happens in your browser.</p></details>
         <details><summary>Can I upload the exported file to my host?</summary><p>Yes. Use “HTML page” to download a standalone snapshot, or host this single index file on any static host such as GitHub Pages, Netlify, Cloudflare Pages, or shared hosting.</p></details>
       </section>
@@ -694,239 +693,252 @@
       "Fr. S. Antarctic Lands":["french southern territories"]
     };
 
+      // Total area (km²) — CIA World Factbook / UN (land + inland water).
+    // A few published totals also include territorial sea (see Method note).
+    // ⚑ = convention-sensitive, verify against the drawn shape.
     const OFFICIAL_AREAS_KM2 = {
-"004": 652230,       // Afghanistan
-"024": 1246700,      // Angola
-"008": 27400,        // Albania
-"784": 71020,        // United Arab Emirates
-"032": 2736690,      // Argentina
-"051": 28199.4,      // Armenia
-"036": 7688287,      // Australia
-"040": 82520,        // Austria
-"031": 82650,        // Azerbaijan
-"108": 25680,        // Burundi
-"056": 30494.22,     // Belgium
-"204": 112760,       // Benin
-"854": 273600,       // Burkina Faso
-"050": 130170,       // Bangladesh
-"100": 108560,       // Bulgaria
-"044": 10010,        // Bahamas
-"070": 51200,        // Bosnia and Herzegovina
-"112": 202976,       // Belarus
-"084": 22810,        // Belize
-"068": 1087959.02,   // Bolivia
-"076": 8358140,      // Brazil
-"096": 5270,         // Brunei Darussalam
-"064": 38140,        // Bhutan
-"072": 566730,       // Botswana
-"140": 622980,       // Central African Republic
-"124": 8788700,      // Canada
-"756": 39509.63,     // Switzerland
-"152": 742031.98,    // Chile
-"156": 9388210,      // China
-"384": 318000,       // Cote d'Ivoire
-"120": 472710,       // Cameroon
-"180": 2267050,      // Congo, Dem. Rep.
-"178": 341500,       // Congo, Rep.
-"170": 1109500,      // Colombia
-"188": 50560,        // Costa Rica
-"192": 103800,       // Cuba
-"196": 9240,         // Cyprus
-"203": 77155.54,     // Czechia
-"276": 349430,       // Germany
-"262": 23180,        // Djibouti
-"208": 40000,        // Denmark
-"214": 48198.02,     // Dominican Republic
-"012": 2381740,      // Algeria
-"218": 248360,       // Ecuador
-"818": 995450,       // Egypt, Arab Rep.
-"232": 120800,       // Eritrea
-"724": 499685.509,   // Spain
-"233": 42730,        // Estonia
-"231": 1122134.8,    // Ethiopia
-"246": 304000,       // Finland
-"242": 18333,        // Fiji
-"250": 538950,       // France
-"266": 257670,       // Gabon
-"826": 241930,       // United Kingdom
-"268": 69490,        // Georgia
-"288": 227533,       // Ghana
-"324": 245720,       // Guinea
-"270": 10120,        // Gambia, The
-"624": 28120,        // Guinea-Bissau
-"226": 28051.5,      // Equatorial Guinea
-"300": 128900,       // Greece
-"304": 2166086,       // Greenland
-"320": 107160,       // Guatemala
-"328": 211140,       // Guyana
-"340": 111890,       // Honduras
-"191": 55960,        // Croatia
-"332": 27560,        // Haiti
-"348": 91260,        // Hungary
-"360": 1892410.1,    // Indonesia
-"356": 2973190,      // India
-"372": 68890,        // Ireland
-"364": 1622500,      // Iran, Islamic Rep.
-"368": 434130,       // Iraq
-"352": 100830,       // Iceland
-"376": 21640,        // Israel
-"380": 295720,       // Italy
-"388": 10830,        // Jamaica
-"400": 88794,        // Jordan
-"392": 364500,       // Japan
-"398": 2699700,      // Kazakhstan
-"404": 580880,       // Kenya
-"417": 191800,       // Kyrgyz Republic
-"116": 176520,       // Cambodia
-"410": 97600,        // Korea, Rep.
-"414": 17820,        // Kuwait
-"418": 230800,       // Lao PDR
-"422": 10230,        // Lebanon
-"430": 96320,        // Liberia
-"434": 1759540,      // Libya
-"144": 61860,        // Sri Lanka
-"426": 30360,        // Lesotho
-"440": 62590,        // Lithuania
-"442": 2574.46,      // Luxembourg
-"428": 62230,        // Latvia
-"504": 446300,       // Morocco
-"498": 32930,        // Moldova
-"450": 581800,       // Madagascar
-"484": 1943950,      // Mexico
-"807": 25220,        // North Macedonia
-"466": 1220190,      // Mali
-"104": 652670,       // Myanmar
-"499": 13450,        // Montenegro
-"496": 1558500.846,  // Mongolia
-"508": 786380,       // Mozambique
-"478": 1030700,      // Mauritania
-"454": 94280,        // Malawi
-"458": 328550,       // Malaysia
-"516": 823290,       // Namibia
-"540": 18576,        // New Caledonia
-"562": 1266700,      // Niger
-"566": 910770,       // Nigeria
-"558": 120340,       // Nicaragua
-"528": 33670,        // Netherlands
-"578": 364270,       // Norway
-"524": 143350,       // Nepal
-"554": 263310,       // New Zealand
-"512": 309500,       // Oman
-"586": 770880,       // Pakistan
-"591": 74180,        // Panama
-"604": 1280000,       // Peru
-"608": 298170,       // Philippines
-"598": 452860,       // Papua New Guinea
-"616": 306070,       // Poland
-"630": 8870,         // Puerto Rico (US)
-"408": 120410,       // Korea, Dem. People's Rep.
-"620": 91605.6,      // Portugal
-"600": 396012.03,    // Paraguay
-"275": 6025,         // West Bank and Gaza
-"634": 11490,        // Qatar
-"642": 230080,       // Romania
-"643": 16376870,     // Russian Federation
-"646": 23762.988,    // Rwanda
-"682": 2149690,      // Saudi Arabia
-"729": 1868000,      // Sudan
-"686": 192530,       // Senegal
-"090": 27990,        // Solomon Islands
-"694": 72180,        // Sierra Leone
-"222": 20720,        // El Salvador
-"706": 627340,       // Somalia, Fed. Rep.
-"688": 87588.7,      // Serbia
-"728": 631930,       // South Sudan
-"740": 160507.61,    // Suriname
-"703": 48080,        // Slovak Republic
-"705": 20134.5,      // Slovenia
-"752": 407270,       // Sweden
-"748": 17200,        // Eswatini
-"760": 183630,       // Syrian Arab Republic
-"148": 1259200,      // Chad
-"768": 54390,        // Togo
-"764": 510890,       // Thailand
-"762": 138790,       // Tajikistan
-"795": 469930,       // Turkmenistan
-"626": 14870,        // Timor-Leste
-"780": 5128,         // Trinidad and Tobago
-"788": 155360,       // Tunisia
-"792": 769630,       // Turkiye
-"834": 884000,       // Tanzania
-"800": 200520,       // Uganda
-"804": 579400,       // Ukraine
-"858": 175016,       // Uruguay
-"840": 9147420,      // United States
-"860": 438510,       // Uzbekistan
-"862": 882050,       // Venezuela, RB
-"704": 313429,       // Viet Nam
-"548": 12189,        // Vanuatu
-"887": 527968,       // Yemen, Rep.
-"710": 1213090,      // South Africa
-"894": 743390,       // Zambia
-"716": 386850,       // Zimbabwe
-"010": 14000000,     // Antarctica
-"158": 36193,        // Taiwan
-"238": 12173,        // Falkland Is.
-"260": 439,          // Fr. S. Antarctic Lands
-"732": 266000,       // W. Sahara
-// ISO numeric id : Land area,  // name
-"020": 468,        // Andorra
-"028": 440.298,    // Antigua and Barbuda
-"048": 800,        // Bahrain
-"052": 431,        // Barbados
-"132": 4030,       // Cabo Verde
-"174": 1869.7,     // Comoros
-"212": 751,        // Dominica
-"308": 344,        // Grenada
-"296": 811,        // Kiribati
-"659": 261,        // St. Kitts and Nevis
-"662": 610,        // St. Lucia
-"438": 160,        // Liechtenstein
-"584": 181,        // Marshall Islands
-"470": 315.15,     // Malta
-"583": 701,        // Micronesia, Fed. Sts.
-"492": 2.084,      // Monaco
-"520": 21,         // Nauru
-"585": 460,        // Palau
-"674": 61.2,       // San Marino
-"678": 960,        // Sao Tome and Principe
-"690": 457,        // Seychelles
-"702": 724.8,      // Singapore
-"776": 720,        // Tonga
-"798": 26,         // Tuvalu
-"670": 389,        // St. Vincent and the Grenadines
-"480": 2000,       // Mauritius
-"882": 2780,       // Samoa
-// "XKX": 10887,   // Kosovo
-"533": 180,        // Aruba
-"060": 54,         // Bermuda
-"136": 240,        // Cayman Islands
-"832": 198,        // Channel Islands
-"531": 444,        // Curacao
-"234": 1370,       // Faroe Islands
-"292": 10,         // Gibraltar
-"316": 541,        // Guam
-"344": 1050,       // Hong Kong SAR, China
-"833": 572.387,    // Isle of Man
-"446": 33.3,       // Macao SAR, China
-"663": 53,         // St. Martin (French part)
-"534": 34,         // Sint Maarten (Dutch part)
-"580": 457,        // Northern Mariana Islands
-"796": 948.23,     // Turks and Caicos Islands
-"092": 151,        // British Virgin Islands
-"850": 348,        // Virgin Islands (U.S.)
-"258": 3521,       // French Polynesia
+      // Americas
+      "124": 9984670,   // Canada
+      "840": 9833517,   // United States ⚑ CIA total incl. ~198,806 km² territorial sea
+      "484": 1964375,   // Mexico
+      "320": 108889,    // Guatemala
+      "084": 22966,     // Belize
+      "222": 21041,     // El Salvador
+      "340": 112090,    // Honduras
+      "558": 130370,    // Nicaragua
+      "188": 51100,     // Costa Rica
+      "591": 75420,     // Panama
+      "192": 110860,    // Cuba
+      "044": 13880,     // Bahamas
+      "780": 5128,      // Trinidad and Tobago
+      "332": 27750,     // Haiti
+      "214": 48671,     // Dominican Republic
+      "388": 10991,     // Jamaica
+      "630": 9104,      // Puerto Rico
+      "170": 1138910,   // Colombia
+      "862": 912050,    // Venezuela
+      "328": 214969,    // Guyana
+      "740": 163820,    // Suriname
+      "218": 283561,    // Ecuador
+      "604": 1285216,   // Peru
+      "076": 8515770,   // Brazil
+      "068": 1098581,   // Bolivia
+      "600": 406752,    // Paraguay
+      "152": 756102,    // Chile
+      "032": 2780400,   // Argentina
+      "858": 176215,    // Uruguay
+      "304": 2166086,   // Greenland (total incl. ice sheet)
+      "238": 12173,     // Falkland Is.
+      // Europe
+      "352": 103000,    // Iceland
+      "578": 385207,    // Norway ⚑ incl. Svalbard & Jan Mayen (matches shape); mainland 323,802
+      "752": 450295,    // Sweden
+      "246": 338145,    // Finland
+      "233": 45228,     // Estonia
+      "428": 64589,     // Latvia
+      "440": 65300,     // Lithuania
+      "112": 207600,    // Belarus
+      "643": 17098242,  // Russia
+      "804": 603500,    // Ukraine
+      "498": 33851,     // Moldova
+      "616": 312685,    // Poland
+      "276": 357022,    // Germany
+      "203": 78867,     // Czechia
+      "703": 49035,     // Slovakia
+      "040": 83871,     // Austria
+      "756": 41285,     // Switzerland
+      "348": 93028,     // Hungary
+      "705": 20273,     // Slovenia
+      "191": 56594,     // Croatia
+      "070": 51197,     // Bosnia and Herzegovina
+      "688": 77474,     // Serbia ⚑ EXCL. Kosovo (separate shape)
+      "499": 13812,     // Montenegro
+      "807": 25713,     // North Macedonia
+      "008": 28748,     // Albania
+      "300": 131957,    // Greece
+      "100": 110879,    // Bulgaria
+      "642": 238391,    // Romania
+      "620": 92212,     // Portugal
+      "724": 505992,    // Spain
+      "250": 643801,    // France ⚑ incl. overseas (shape draws French Guiana); metro 551,695
+      "056": 30528,     // Belgium
+      "528": 41543,     // Netherlands
+      "442": 2586,      // Luxembourg
+      "826": 243610,    // United Kingdom
+      "372": 70273,     // Ireland
+      "208": 43094,     // Denmark (mainland)
+      "380": 301340,    // Italy
+      "196": 9251,      // Cyprus
+      "268": 69700,     // Georgia
+      "051": 29743,     // Armenia
+      "031": 86600,     // Azerbaijan
+      // Asia & Middle East
+      "792": 783562,    // Turkey
+      "760": 185180,    // Syria
+      "368": 438317,    // Iraq
+      "364": 1648195,   // Iran
+      "004": 652230,    // Afghanistan
+      "586": 881913,    // Pakistan ⚑ incl. GB & AJK (de facto shape); CIA excl. 796,095
+      "356": 3287263,   // India
+      "524": 147181,    // Nepal
+      "064": 38394,     // Bhutan
+      "050": 148460,    // Bangladesh
+      "144": 65610,     // Sri Lanka
+      "104": 676578,    // Myanmar
+      "764": 513120,    // Thailand
+      "418": 236800,    // Laos
+      "116": 181035,    // Cambodia
+      "704": 331210,    // Vietnam
+      "458": 329847,    // Malaysia
+      "702": 719,       // Singapore
+      "096": 5765,      // Brunei
+      "360": 1904569,   // Indonesia
+      "608": 300000,    // Philippines
+      "626": 14874,     // Timor-Leste
+      "156": 9596960,   // China (excl. HK/Macau/Taiwan)
+      "158": 36193,     // Taiwan
+      "392": 377975,    // Japan
+      "410": 100210,    // South Korea
+      "408": 120538,    // North Korea
+      "496": 1564116,   // Mongolia
+      "398": 2724900,   // Kazakhstan
+      "860": 447400,    // Uzbekistan
+      "795": 488100,    // Turkmenistan
+      "762": 143100,    // Tajikistan
+      "417": 199951,    // Kyrgyzstan
+      "682": 2149690,   // Saudi Arabia
+      "887": 527968,    // Yemen
+      "512": 309500,    // Oman
+      "784": 83600,     // United Arab Emirates
+      "634": 11586,     // Qatar
+      "048": 760,       // Bahrain
+      "414": 17818,     // Kuwait
+      "400": 89342,     // Jordan
+      "422": 10400,     // Lebanon
+      "376": 20770,     // Israel ⚑ disputed (CIA total)
+      "275": 6220,      // Palestine (West Bank 5,860 + Gaza 360) ⚑
+      // Africa
+      "region:africa": 30370000, // Africa (official total)
+      "012": 2381741,   // Algeria
+      "434": 1759540,   // Libya
+      "818": 1001450,   // Egypt
+      "729": 1861484,   // Sudan
+      "728": 644329,    // South Sudan
+      "148": 1284000,   // Chad
+      "562": 1267000,   // Niger
+      "466": 1240192,   // Mali
+      "478": 1030700,   // Mauritania
+      "504": 446550,    // Morocco (excl. W. Sahara)
+      "732": 266000,    // Western Sahara
+      "788": 163610,    // Tunisia
+      "686": 196722,    // Senegal
+      "270": 11295,     // Gambia
+      "624": 36125,     // Guinea-Bissau
+      "324": 245857,    // Guinea
+      "694": 71740,     // Sierra Leone
+      "430": 111369,    // Liberia
+      "384": 322463,    // Côte d'Ivoire
+      "288": 238533,    // Ghana
+      "768": 56785,     // Togo
+      "204": 112622,    // Benin
+      "854": 274200,    // Burkina Faso
+      "566": 923768,    // Nigeria
+      "120": 475442,    // Cameroon
+      "140": 622984,    // Central African Republic
+      "226": 28051,     // Equatorial Guinea
+      "266": 267668,    // Gabon
+      "178": 342000,    // Congo (Rep.)
+      "180": 2344858,   // DR Congo
+      "024": 1246700,   // Angola
+      "894": 752612,    // Zambia
+      "454": 118484,    // Malawi
+      "508": 801590,    // Mozambique
+      "716": 390757,    // Zimbabwe
+      "072": 581730,    // Botswana
+      "516": 824292,    // Namibia
+      "710": 1221037,   // South Africa
+      "426": 30355,     // Lesotho
+      "748": 17364,     // Eswatini
+      "450": 587041,    // Madagascar
+      "404": 580367,    // Kenya
+      "800": 241038,    // Uganda
+      "646": 26338,     // Rwanda
+      "108": 27834,     // Burundi
+      "834": 945087,    // Tanzania
+      "231": 1104300,   // Ethiopia
+      "232": 117600,    // Eritrea
+      "262": 23200,     // Djibouti
+      "706": 637657,    // Somalia
+      // Oceania
+      "036": 7741220,   // Australia (incl. Tasmania)
+      "554": 268838,    // New Zealand
+      "598": 462840,    // Papua New Guinea
+      "090": 28896,     // Solomon Islands
+      "548": 12189,     // Vanuatu
+      "242": 18274,     // Fiji
+      "540": 18575,     // New Caledonia
+      // Polar
+      "010": 14200000,  // Antarctica
+      "260": 7747,      // Fr. S. Antarctic Lands ⚑ verify vs shape
+      // Microstates & territories
+      "020": 468,       // Andorra
+      "028": 442.6,     // Antigua and Barbuda
+      "052": 430,       // Barbados
+      "132": 4033,      // Cabo Verde
+      "174": 2235,      // Comoros
+      "212": 751,       // Dominica
+      "308": 344,       // Grenada
+      "296": 811,       // Kiribati
+      "659": 261,       // St. Kitts and Nevis
+      "662": 616,       // St. Lucia
+      "438": 160,       // Liechtenstein
+      "584": 181,       // Marshall Islands
+      "470": 316,       // Malta
+      "583": 702,       // Micronesia
+      "492": 2.02,      // Monaco
+      "520": 21,        // Nauru
+      "585": 459,       // Palau
+      "674": 61,        // San Marino
+      "678": 964,       // Sao Tome and Principe
+      "690": 455,       // Seychelles
+      "776": 747,       // Tonga
+      "798": 26,        // Tuvalu
+      "670": 389,       // St. Vincent and the Grenadines
+      "480": 2040,      // Mauritius
+      "882": 2831,      // Samoa
+      "533": 180,       // Aruba
+      "060": 54,        // Bermuda
+      "136": 264,       // Cayman Islands
+      "832": 194,       // Channel Islands
+      "531": 444,       // Curacao
+      "234": 1393,      // Faroe Islands
+      "292": 6.5,       // Gibraltar
+      "316": 544,       // Guam
+      "344": 1108,      // Hong Kong
+      "833": 572,       // Isle of Man
+      "446": 33.3,      // Macao
+      "663": 54,        // St. Martin (French part)
+      "534": 34,        // Sint Maarten
+      "580": 464,       // Northern Mariana Islands
+      "796": 948,       // Turks and Caicos
+      "092": 151,       // British Virgin Islands
+      "850": 346,       // Virgin Islands (U.S.)
+      "258": 4167,      // French Polynesia
+      // No ISO id in world-atlas → name-based keys
+      "name:kosovo": 10887,      // Kosovo
+      "name:somaliland": 176120, // Somaliland (de facto)
+      "name:n-cyprus": 3355      // Northern Cyprus (de facto)
     };
-    
+
     const EXTRA_OFFICIAL_AREAS = {
-      "Sao Tome and Principe": 960,
+      "Sao Tome and Principe": 964,
       "St. Vincent and the Grenadines": 389,
       "Tuvalu": 26,
-      "Channel Islands": 198,
-      "Gibraltar": 10,
+      "Channel Islands": 194,
+      "Gibraltar": 6.5,
       "Sint Maarten (Dutch part)": 34,
-      "Northern Mariana Islands": 457,
-      "Virgin Islands (U.S.)": 348,
+      "Northern Mariana Islands": 464,
+      "Virgin Islands (U.S.)": 346
     };
     const $ = (s)=>document.querySelector(s);
     const $$ = (s)=>Array.from(document.querySelectorAll(s));
@@ -1072,51 +1084,52 @@
       layer._cacheKey=key; layer._geom=geom; return geom;
     }
 
-    function buildCatalog(){
-      const fc=topojson.feature(atlas,atlas.objects.countries);
-      countryCount=fc.features.length;
+     function buildCatalog(){
+      const fc = topojson.feature(atlas, atlas.objects.countries);
+      countryCount = fc.features.length;
+
       fc.features.forEach((f)=>{
-        const name=f.properties&&f.properties.name?f.properties.name:"Unknown";
-        const id=f.id!=null?String(f.id):"name:"+slug(name);
-        
+        const name = f.properties && f.properties.name ? f.properties.name : "Unknown";
+        const id = f.id != null ? String(f.id) : "name:" + slug(name);
         const calculatedArea = featureArea(f);
+
+        // world-atlas repeats some ISO ids (e.g. 036 = Australia + Ashmore & Cartier).
+        // Keep the larger polygon so Australia isn't replaced by a 3 km² islet.
+        const prev = catalog.get(id);
+        if (prev && prev._calcArea >= calculatedArea) return;
+
         const officialArea = OFFICIAL_AREAS_KM2[id];
-        const finalArea = officialArea !== undefined ? officialArea : calculatedArea;
-                catalog.set(id, {
-          id: id,
-          name: name,
-          kind: "Country",
-          feature: f,
+        catalog.set(id, {
+          id, name, kind:"Country", feature:f,
           centroid: d3.geoCentroid(f),
-          area: finalArea, 
-          isOfficial: officialArea !== undefined, 
+          area: officialArea !== undefined ? officialArea : calculatedArea,
+          isOfficial: officialArea !== undefined,
+          _calcArea: calculatedArea,
           aliases: ALIASES[name] || []
-        });      });
-      const polys=[];
-      fc.features.forEach((f)=>{if(AFRICA_IDS.has(String(f.id))){const g=f.geometry;if(g.type==="Polygon")polys.push(g.coordinates);else if(g.type==="MultiPolygon")polys.push(...g.coordinates);}});
-      const africa={type:"Feature",properties:{name:"Africa"},geometry:{type:"MultiPolygon",coordinates:polys}};
-      catalog.set("region:africa",{id:"region:africa",name:"Africa",kind:"Continent",feature:africa,centroid:d3.geoCentroid(africa),area:featureArea(africa),aliases:["african continent"]});
-      $("#statCountries").textContent=String(catalog.size);
-
-     
-
-      const africaOfficialArea = OFFICIAL_AREAS_KM2["region:africa"];
-      const africaFinalArea = africaOfficialArea !== undefined ? africaOfficialArea : featureArea(africa);
-      
-      catalog.set("region:africa", {
-        id: "region:africa",
-        name: "Africa",
-        kind: "Continent",
-        feature: africa,
-        centroid: d3.geoCentroid(africa),
-        area: africaFinalArea,
-        isOfficial: africaOfficialArea !== undefined,
-        aliases: ["african continent"]
+        });
       });
-      
-      $("#statCountries").textContent=String(catalog.size);
-    }
 
+      const polys = [];
+      fc.features.forEach((f)=>{
+        if (AFRICA_IDS.has(String(f.id))) {
+          const g = f.geometry;
+          if (g.type === "Polygon") polys.push(g.coordinates);
+          else if (g.type === "MultiPolygon") polys.push(...g.coordinates);
+        }
+      });
+      const africa = {type:"Feature", properties:{name:"Africa"}, geometry:{type:"MultiPolygon", coordinates:polys}};
+      const africaOfficial = OFFICIAL_AREAS_KM2["region:africa"];
+      catalog.set("region:africa", {
+        id:"region:africa", name:"Africa", kind:"Continent", feature:africa,
+        centroid: d3.geoCentroid(africa),
+        area: africaOfficial !== undefined ? africaOfficial : featureArea(africa),
+        isOfficial: africaOfficial !== undefined,
+        _calcArea: featureArea(africa),
+        aliases:["african continent"]
+      });
+
+      $("#statCountries").textContent = String(catalog.size);
+    }
     function serialize(){
       return {
         v:1,
@@ -1546,7 +1559,7 @@
           s+=`<text x="${lx}" y="${ly+16}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" fill="${th.sub}" stroke="${th.bg1}" stroke-width="3" paint-order="stroke">${esc(fmtArea(e.area))}</text>`;
         }
       });
-      s+=`<text x="14" y="${h-14}" font-family="Inter,Arial,sans-serif" font-size="11" fill="${th.sub}">TrueScale Atlas · Official Area Statistics · Visual boundaries: Natural Earth 1:110m</text></svg>`;
+      s+=`<text x="14" y="${h-14}" font-family="Inter,Arial,sans-serif" font-size="11" fill="${th.sub}">TrueScale Atlas · Official total areas (CIA/UN) · Visual boundaries: Natural Earth 1:50m</text></svg>`;
       return s;
     }
     function exportSVG(){download(slug(state.meta.title)+".svg",new Blob([buildExportSVG()],{type:"image/svg+xml"}));toast("SVG exported");}
@@ -1571,7 +1584,7 @@
         return `<tr><td>${esc(l.name)}</td><td>${fmtArea(e.area)}</td><td>${l.lat.toFixed(1)}°, ${l.lon.toFixed(1)}°</td><td>${Math.round(l.rotation)}°</td></tr>`;
       }).join("");
       
-      const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(state.meta.title)}</title><meta name="description" content="${esc(state.meta.description)}"><meta property="og:title" content="${esc(state.meta.title)}"><meta property="og:description" content="${esc(state.meta.description)}"><style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#061826;color:#e8f1f8}main{max-width:1100px;margin:0 auto;padding:28px}h1{font-size:clamp(1.6rem,3vw,2.4rem)}p{color:#9db4c8}.map{border-radius:18px;overflow:hidden;border:1px solid #1c3b55}table{width:100%;border-collapse:collapse;margin-top:18px}td,th{border:1px solid #1c3b55;padding:10px;text-align:left}footer{margin-top:20px;color:#9db4c8;font-size:.85rem}</style></head><body><main><h1>${esc(state.meta.title)}</h1><p>${esc(state.meta.description)}</p><div class="map">${svgStr}</div><table><thead><tr><th>Layer</th><th>Official Area</th><th>Position</th><th>Rotation</th></tr></thead><tbody>${rows}</tbody></table><footer>Generated by TrueScale Atlas. Area figures are sourced from official statistical databases. Visual boundaries use Natural Earth 1:110m data (generalized for web performance).</footer></main></body></html>`;
+      const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(state.meta.title)}</title><meta name="description" content="${esc(state.meta.description)}"><meta property="og:title" content="${esc(state.meta.title)}"><meta property="og:description" content="${esc(state.meta.description)}"><style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#061826;color:#e8f1f8}main{max-width:1100px;margin:0 auto;padding:28px}h1{font-size:clamp(1.6rem,3vw,2.4rem)}p{color:#9db4c8}.map{border-radius:18px;overflow:hidden;border:1px solid #1c3b55}table{width:100%;border-collapse:collapse;margin-top:18px}td,th{border:1px solid #1c3b55;padding:10px;text-align:left}footer{margin-top:20px;color:#9db4c8;font-size:.85rem}</style></head><body><main><h1>${esc(state.meta.title)}</h1><p>${esc(state.meta.description)}</p><div class="map">${svgStr}</div><table><thead><tr><th>Layer</th><th>Official Area</th><th>Position</th><th>Rotation</th></tr></thead><tbody>${rows}</tbody></table><footer>Generated by TrueScale Atlas. Area figures are official total areas (CIA World Factbook / UN). Visual boundaries use Natural Earth 1:50m data (generalized for web performance).</footer></main></body></html>`;
       
       download(slug(state.meta.title)+"",new Blob([html],{type:"text/html"}));
       toast("Standalone HTML page exported");
