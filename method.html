@@ -6,7 +6,7 @@
 <title>Method and Accuracy — TrueScale Atlas</title>
 <meta name="description" content="How geometry, ratios and Mercator inflation are computed, how official total areas are used, why share images are equal-area, and the limits of the data.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
-<meta name="author" content="TrueScale Atlas Editorial">
+<meta name="author" content="Sajjad Zamani">
 <meta name="publisher" content="TrueScale Atlas">
 <meta name="application-name" content="TrueScale Atlas">
 <meta name="generator" content="TrueScale Atlas page factory">
@@ -18,7 +18,7 @@
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
 <link rel="schema.DCTERMS" href="http://purl.org/dc/terms/">
 <meta name="DC.title" content="Method and Accuracy">
-<meta name="DC.creator" content="TrueScale Atlas Editorial">
+<meta name="DC.creator" content="Sajjad Zamani">
 <meta name="DC.contributor" content="Natural Earth (public-domain boundary geometry)">
 <meta name="DC.subject" content="Mercator projection; map distortion; country size comparison; equal-area cartography; geography education; true size">
 <meta name="DC.description" content="How geometry, ratios and Mercator inflation are computed, how official total areas are used, why share images are equal-area, and the limits of the data.">
@@ -39,7 +39,7 @@
 <meta name="DC.rights" content="Page text and figures licensed CC BY 4.0. Boundary geometry is public domain (Natural Earth). Headline areas are official totals (CIA/UN); geometry-demo areas are boundary-derived approximations for education, not for legal or survey use.">
 <meta name="DCTERMS.license" scheme="DCTERMS.URI" content="https://creativecommons.org/licenses/by/4.0/">
 <meta name="DCTERMS.accessRights" content="Free access; no registration required">
-<meta name="DCTERMS.bibliographicCitation" content="TrueScale Atlas Editorial (2026). Method and Accuracy. TrueScale Atlas. https://truescaleatlas.com/method">
+<meta name="DCTERMS.bibliographicCitation" content="Sajjad Zamani (2026). Method and Accuracy. TrueScale Atlas. https://truescaleatlas.com/method">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TrueScale Atlas">
 <meta property="og:locale" content="en_US">
@@ -58,7 +58,7 @@
 <meta name="twitter:image" content="https://truescaleatlas.com/og.png">
 <meta name="twitter:image:alt" content="Method and Accuracy">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://truescaleatlas.com/method", "url": "https://truescaleatlas.com/method", "name": "Method and Accuracy", "description": "How geometry, ratios and Mercator inflation are computed, how official total areas are used, why share images are equal-area, and the limits of the data.", "inLanguage": "en", "datePublished": "2026-11-14", "dateModified": "2026-12-23", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://truescaleatlas.com/og.png", "width": 1200, "height": 630}, "isPartOf": {"@type": "WebSite", "name": "TrueScale Atlas", "url": "https://truescaleatlas.com/"}, "publisher": {"@type": "Organization", "name": "TrueScale Atlas", "url": "https://truescaleatlas.com/"}, "license": "https://creativecommons.org/licenses/by/4.0/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://truescaleatlas.com/"}, {"@type": "ListItem", "position": 2, "name": "Method and Accuracy", "item": "https://truescaleatlas.com/method"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://truescaleatlas.com/method", "url": "https://truescaleatlas.com/method", "name": "Method and Accuracy", "description": "How geometry, ratios and Mercator inflation are computed, how official total areas are used, why share images are equal-area, and the limits of the data.", "inLanguage": "en", "datePublished": "2026-11-14", "dateModified": "2026-12-23", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://truescaleatlas.com/og.png", "width": 1200, "height": 630}, "isPartOf": {"@type": "WebSite", "name": "TrueScale Atlas", "url": "https://truescaleatlas.com/"}, "author": {"@type": "Person", "name": "Sajjad Zamani", "url": "https://truescaleatlas.com/author/sajjad-zamani"},"publisher": {"@type": "Organization", "name": "TrueScale Atlas", "url": "https://truescaleatlas.com/"}, "license": "https://creativecommons.org/licenses/by/4.0/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://truescaleatlas.com/"}, {"@type": "ListItem", "position": 2, "name": "Method and Accuracy", "item": "https://truescaleatlas.com/method"}]}]}</script>
 <style>
 :root{--abyss:#03101c;--bg:#04121f;--s:#071c2e;--s2:#0a2438;--t:#e8f1f8;--m:#9db4c8;
 --l:#1c3b55;--l2:#2b5273;--cyan:#22d3ee;--blue:#3b82f6;--amber:#f59e0b;--coral:#ff5a5f;
@@ -152,6 +152,7 @@ footer a{color:var(--m)}
 <main class="wrap">
 <p class="crumb"><a href="https://truescaleatlas.com">Home</a> &rsaquo; Method and Accuracy</p>
 <h1>Method and Accuracy</h1>
+<p class="byline">By <a href="https://truescaleatlas.com/author/sajjad-zamani">Sajjad Zamani</a> · Updated <time datetime="2026-12-23">Dec 23, 2026</time></p>
 <p>The geometry on this site is built from two computations: the area of a polygon on a sphere, and the amount by which the Mercator projection inflates that area at a given latitude. Headline area figures use official total areas (CIA World Factbook / UN); the computations below power the interactive demo and the distortion illustration. Both are published here so you can reproduce them.</p><h2>1. Area on a sphere</h2><p>Each boundary ring is integrated with the spherical excess formula. For consecutive vertices with longitudes &lambda; and latitudes &phi;:</p><pre>sum += (&lambda;2 - &lambda;1) * (2 + sin &phi;1 + sin &phi;2)
 ring_area_steradians = |sum| / 2
 area_km2 = ring_area_steradians * R^2,  R = 6371.0088 km</pre><p>Longitude differences are wrapped to &plusmn;180&deg; so shapes crossing the antimeridian integrate correctly. Holes are subtracted from their outer ring; a ring enclosing more than a hemisphere is replaced by its complement.</p><h2>2. Mercator area inflation</h2><p>Mercator is conformal: at latitude &phi; it stretches both axes by <code>1 / cos &phi;</code>. Area therefore grows by the square of that factor:</p><pre>inflation(&phi;) = 1 / cos&sup2;(&phi;)</pre><p>At 74&deg; that is about 13.4&times;. Near the equator it is about 1.0&times;. Multiplying each country's real area by its own inflation gives the visual area it occupies on a wall map, which is why Greenland and Africa look like twins.</p><h2>3. Moving a country without changing its size</h2><p>Each vertex becomes a unit vector. We rotate the whole outline from its spherical centroid to the target latitude and longitude using Rodrigues' rotation formula, then project the result. Rotation is rigid, so spherical area is preserved exactly.</p><h2>4. Why the share images are area-true</h2><p>A picture that claims to show real size must not use Mercator either. Share images project every polygon with Lambert azimuthal equal-area, centred on that entity's own area-weighted centroid:</p><pre>cos c = sin &phi;0 sin &phi; + cos &phi;0 cos &phi; cos(&lambda; - &lambda;0)
