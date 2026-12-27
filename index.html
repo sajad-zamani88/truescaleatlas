@@ -52,7 +52,7 @@
         "operatingSystem":"Web",
         "description":"Interactive country size comparison builder that corrects Mercator distortion using spherical geometry.",
         "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-        "featureList":["Drag countries across latitudes","True-area spherical correction","Rotate and style layers","Save and share comparisons","Export PNG, SVG, JSON, HTML"],
+        "featureList":["Drag countries and continents across latitudes","True-area spherical correction","Rotate and style layers","Save and share comparisons","Export PNG, SVG, JSON, HTML"],
         "inLanguage":"en"
       },
       {
@@ -536,7 +536,7 @@
         <div>
           <span class="eyebrow">Distortion-aware cartography</span>
           <h1 id="hero-title">TrueScale Atlas: See countries at their <span class="grad-text">true size.</span></h1>
-          <p class="lede">Drag any country across the globe and watch Mercator exaggeration disappear. TrueScale Atlas preserves spherical area while you move, rotate, compare, save, and export — free, open data, no API key, no signup.</p>
+          <p class="lede">Drag any country or continent across the globe and watch Mercator exaggeration disappear. TrueScale Atlas preserves spherical area while you move, rotate, compare, save, and export — free, open data, no API key, no signup.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#explorer">Open the map</a>
             <button class="btn btn-amber" id="heroPreset" type="button">Try Greenland vs Africa</button>
@@ -544,7 +544,7 @@
           </div>
         </div>
         <div class="hero-stats" aria-label="Product highlights">
-          <div class="stat"><b id="statCountries">177</b><span>country & region shapes</span></div>
+          <div class="stat"><b id="statCountries">249</b><span>country & region shapes</span></div>
           <div class="stat"><b>0</b><span>API keys required</span></div>
           <div class="stat"><b>100%</b><span>client-side & exportable</span></div>
         </div>
@@ -588,7 +588,7 @@
           </div>
           <div class="card">
             <h3>Data & limitations</h3>
-
+            <p style="color:var(--muted)">Continent shapes are unions of their member countries. Europe includes European Russia, approximated by clipping Russia at 60°E (the Ural line); Asia takes the eastern side. Overseas territories are excluded from Europe by a geographic window, so metropolitan France — not French Guiana — is drawn. Computed continent areas run 0.1–5% below official totals because Natural Earth coastlines are generalized.</p>
             <p style="color:var(--muted)">Headline area figures are official total areas (land plus inland water, including ice sheets), sourced from the CIA World Factbook, UN Statistics and Statistics Greenland — the standard convention for country size. Visual boundaries use Natural Earth 1:50m public-domain data. Because those boundaries are generalized, the spherical area computed from them can differ slightly from the official total (e.g., Greenland: 2,154,819 km² computed vs 2,166,086 km² official). For a few countries (e.g., the United States) the published total also includes territorial sea, which the coastline outline does not draw. Figures are intended for education and visual comparison, not legal or survey use.</p>         </div>
         </div>
       </section>
@@ -671,30 +671,96 @@
       midnight:{bg1:"#050510",bg2:"#141438",land:"#17173a",border:"#3a3a72",grat:"#8b5cf6",text:"#efeaff",sub:"#a7a4c8"},
       paper:{bg1:"#efe7d6",bg2:"#f8f3e8",land:"#e5dcc8",border:"#b6a687",grat:"#0f766e",text:"#1d2733",sub:"#5c6b7a"}
     };
-    const AFRICA_IDS = new Set("012 024 204 072 854 108 120 140 148 178 180 384 262 818 226 232 748 231 266 270 288 324 624 404 426 430 434 450 454 466 478 504 508 516 562 566 646 686 694 706 710 728 729 834 768 788 800 894 716 732 132 174 480 678 690".split(" "));
-    const ALIASES = {
-      "United States of America":["usa","us","united states","america"],
-      "United Kingdom":["uk","britain","great britain","england"],
-      "Russia":["russian federation"],
-      "Iran":["persia"],
-      "South Korea":["korea"],
-      "Czechia":["czech republic"],
-      "Côte d'Ivoire":["ivory coast"],
-      "Myanmar":["burma"],
-      "Timor-Leste":["east timor"],
-      "eSwatini":["swaziland"],
-      "Macedonia":["north macedonia"],
-      "Dem. Rep. Congo":["drc","dr congo"],
-      "United Arab Emirates":["uae"],
-      "Bosnia and Herz.":["bosnia"],
-      "Central African Rep.":["central african republic"],
-      "Dominican Rep.":["dominican republic"],
-      "Eq. Guinea":["equatorial guinea"],
-      "W. Sahara":["western sahara"],
-      "S. Sudan":["south sudan"],
-         "Fr. S. Antarctic Lands":["french southern territories"],
-      "Australia":["aus","aussie"]
-    };
+    /* ---------- continents & regions (ISO numeric ids) ---------- */
+    const REGION_DEFS = [
+      {id:"region:africa", name:"Africa", kind:"Continent", aliases:["african continent"],
+       ids:"012 024 204 072 854 108 120 140 148 178 180 384 262 818 226 232 748 231 266 270 288 324 624 404 426 430 434 450 454 466 478 504 508 516 562 566 646 686 694 706 710 728 729 834 768 788 800 894 716 732 132 174 480 678 690"},
+      {id:"region:europe", name:"Europe", kind:"Continent", aliases:["european continent","continent of europe"],
+       box:[-32,45,27,82], russia:"west",
+       ids:"008 020 040 056 070 100 112 191 196 203 208 233 234 246 250 276 300 348 352 372 380 428 438 440 442 470 492 498 499 528 578 616 620 642 643 674 688 703 705 724 752 756 804 807 826 832 833 name:kosovo"},
+      {id:"region:europe-ex-russia", name:"Europe (excl. European Russia)", kind:"Region", aliases:["europe without russia","europe excluding russia"],
+       box:[-32,45,27,82],
+       ids:"008 020 040 056 070 100 112 191 196 203 208 233 234 246 250 276 300 348 352 372 380 428 438 440 442 470 492 498 499 528 578 616 620 642 674 688 703 705 724 752 756 804 807 826 832 833 name:kosovo"},
+      {id:"region:asia", name:"Asia", kind:"Continent", aliases:["asian continent"], russia:"east",
+       ids:"004 031 048 050 051 064 096 104 116 156 158 268 275 344 356 360 364 368 376 392 398 400 408 410 414 417 418 422 446 458 496 512 586 608 626 634 643 682 702 704 760 762 764 792 795 784 860 887"},
+      {id:"region:north-america", name:"North America", kind:"Continent", aliases:["north american continent"],
+       ids:"028 044 052 060 084 124 136 188 192 212 214 222 304 308 320 332 340 388 484 533 534 558 591 630 659 662 663 670 780 796 840 850 092"},
+      {id:"region:south-america", name:"South America", kind:"Continent", aliases:["south american continent"],
+       box:[-92,-30,-56,13],
+       ids:"032 068 076 152 170 218 238 250 328 600 604 740 858 862"},
+      {id:"region:americas", name:"The Americas", kind:"Region", aliases:["north and south america","the americas"],
+       box:[-170,-10,-56,84],
+       ids:"028 044 052 060 084 124 136 188 192 212 214 222 304 308 320 332 340 388 484 533 534 558 591 630 659 662 663 670 780 796 840 850 092 032 068 076 152 170 218 238 250 328 600 604 740 858 862"},
+      {id:"region:oceania", name:"Oceania", kind:"Continent", aliases:["australian continent","oceania continent"],
+       ids:"036 090 242 258 296 316 520 540 548 554 580 583 584 585 598 776 798 882"},
+      {id:"region:eu27", name:"European Union (EU-27)", kind:"Region", aliases:["eu","eu-27","european union"],
+       box:[-32,45,27,82],
+       ids:"040 056 100 191 196 203 208 233 246 250 276 300 348 372 380 428 440 442 470 528 616 620 642 703 705 724 752"}
+    ];
+
+    function featureKey(f){
+      return f.id!=null ? String(f.id) : "name:"+slug((f.properties&&f.properties.name)||"unknown");
+    }
+    const _polyCache=new Map();
+    function polygonsOf(f){
+      if(_polyCache.has(f))return _polyCache.get(f);
+      const g=f.geometry;
+      const list=g.type==="Polygon"?[g.coordinates]:g.type==="MultiPolygon"?g.coordinates:[];
+      const out=list.map((p)=>({p,c:d3.geoCentroid({type:"Polygon",coordinates:p})}));
+      _polyCache.set(f,out);return out;
+    }
+    // keep longitudes continuous so antimeridian rings (Russia, Fiji) clip correctly
+    function unwrapRing(ring){
+      const out=[];let off=0,prev=null;
+      for(const pt of ring){
+        if(prev!==null){const d=pt[0]+off-prev; if(d>180)off-=360; else if(d<-180)off+=360;}
+        const x=pt[0]+off;out.push([x,pt[1]]);prev=x;
+      }
+      return out;
+    }
+    function clipRingLon(ring,lon,keepWest){
+      const u=unwrapRing(ring),out=[],n=u.length;
+      const inside=(x)=>keepWest?x<=lon:x>=lon;
+      for(let i=0;i<n;i++){
+        const A=u[i],B=u[(i+1)%n],inA=inside(A[0]),inB=inside(B[0]);
+        if(inA)out.push(A);
+        if(inA!==inB){const t=(lon-A[0])/(B[0]-A[0]);out.push([lon,A[1]+t*(B[1]-A[1])]);}
+      }
+      if(out.length<3)return null;
+      out.push([out[0][0],out[0][1]]);
+      return out.map((p)=>[wrapLon(p[0]),p[1]]);
+    }
+    function clipPolyLon(poly,lon,keepWest){
+      const out=[];
+      for(let i=0;i<poly.length;i++){
+        const c=clipRingLon(poly[i],lon,keepWest);
+        if(i===0){if(!c)return null;out.push(c);}
+        else if(c)out.push(c);
+      }
+      return out;
+    }
+    function buildRegionFeature(def,features){
+      const ids=new Set(def.ids.split(/\s+/));
+      const polys=[];
+      features.forEach((f)=>{
+        if(!ids.has(featureKey(f)))return;
+        const isRussia=String(f.id)==="643";
+        polygonsOf(f).forEach((item)=>{
+          const p=item.p,c=item.c;
+          if(def.russia&&isRussia){
+            const cp=clipPolyLon(p,60,def.russia==="west"); // Ural approximation
+            if(cp)polys.push(cp);
+            return;
+          }
+          if(def.box){
+            const b=def.box;
+            if(c[0]<b[0]||c[0]>b[1]||c[1]<b[2]||c[1]>b[3])return;
+          }
+          polys.push(p);
+        });
+      });
+      return {type:"Feature",properties:{name:def.name},geometry:{type:"MultiPolygon",coordinates:polys}};
+    }
 
       // Total area (km²) — CIA World Factbook / UN (land + inland water).
     // A few published totals also include territorial sea (see Method note).
@@ -822,6 +888,14 @@
       "275": 6220,      // Palestine (West Bank 5,860 + Gaza 360) ⚑
       // Africa
       "region:africa": 30370000, // Africa (official total)
+      "region:europe": 10180000,          // Europe incl. European Russia
+      "region:europe-ex-russia": 6220000, // Europe without European Russia
+      "region:asia": 44579000,
+      "region:north-america": 24709000,
+      "region:south-america": 17840000,
+      "region:americas": 42549000,
+      "region:oceania": 8525989,
+      "region:eu27": 4233262,             // Eurostat, EU-27
       "012": 2381741,   // Algeria
       "434": 1759540,   // Libya
       "818": 1001450,   // Egypt
@@ -1112,23 +1186,18 @@
         });
       });
 
-      const polys = [];
-      fc.features.forEach((f)=>{
-        if (AFRICA_IDS.has(String(f.id))) {
-          const g = f.geometry;
-          if (g.type === "Polygon") polys.push(g.coordinates);
-          else if (g.type === "MultiPolygon") polys.push(...g.coordinates);
-        }
-      });
-      const africa = {type:"Feature", properties:{name:"Africa"}, geometry:{type:"MultiPolygon", coordinates:polys}};
-      const africaOfficial = OFFICIAL_AREAS_KM2["region:africa"];
-      catalog.set("region:africa", {
-        id:"region:africa", name:"Africa", kind:"Continent", feature:africa,
-        centroid: d3.geoCentroid(africa),
-        area: africaOfficial !== undefined ? africaOfficial : featureArea(africa),
-        isOfficial: africaOfficial !== undefined,
-        _calcArea: featureArea(africa),
-        aliases:["african continent"]
+      REGION_DEFS.forEach((def)=>{
+        const feat=buildRegionFeature(def,fc.features);
+        const calc=featureArea(feat);
+        const official=OFFICIAL_AREAS_KM2[def.id];
+        catalog.set(def.id,{
+          id:def.id, name:def.name, kind:def.kind, feature:feat,
+          centroid:d3.geoCentroid(feat),
+          area:official!==undefined?official:calc,
+          isOfficial:official!==undefined,
+          _calcArea:calc,
+          aliases:def.aliases||[]
+        });
       });
 
       $("#statCountries").textContent = String(catalog.size);
@@ -1497,7 +1566,16 @@
         const u=add("826",{color:"#3b82f6",lon:-15,lat:52,opacity:80});
         state.referenceId=u.id;state.selectedId=j.id;
         state.meta={title:"Japan vs United Kingdom — True Size Comparison",description:"Island nations compared without Mercator exaggeration."};
-      }else{
+            }else if(name==="usa-europe"){
+        const e=add("region:europe",{color:"#f59e0b",lon:18,lat:52,opacity:55});
+        const u=add("840",{color:"#22d3ee",lon:18,lat:52,opacity:60});
+        state.referenceId=e.id;state.selectedId=u.id;
+        state.meta={title:"USA vs Europe — True Size Comparison",description:"The United States rotated onto Europe at the same latitude. Europe is only about 3.5% larger."};
+      }else if(name==="eu-usa"){
+        const e=add("region:eu27",{color:"#3b82f6",lon:18,lat:52,opacity:60});
+        const u=add("840",{color:"#a3e635",lon:18,lat:52,opacity:55});
+        state.referenceId=e.id;state.selectedId=u.id;
+        state.meta={title:"European Union vs USA — True Size Comparison",description:"The United States is about 2.32 times larger than the EU-27."};}else{
         const a=add("036",{color:"#a3e635",lon:-20,lat:-25,opacity:70});
         const u=add("840",{color:"#22d3ee",lon:20,lat:10,opacity:65});
         state.referenceId=u.id;state.selectedId=a.id;
@@ -1507,7 +1585,7 @@
     }
     function randomize(){
       pushHistory();
-      const keys=Array.from(catalog.keys()).filter((k)=>k!=="region:africa");
+      const keys=Array.from(catalog.keys()).filter((k)=>k.indexOf("region:")!==0);
       state.layers=[];colorSeq=0;state.selectedId=null;state.referenceId=null;
       const n=2+Math.floor(Math.random()*2);
       for(let i=0;i<n && keys.length;i++){
@@ -1646,11 +1724,9 @@
       });
       document.addEventListener("click",(e)=>{if(!e.target.closest(".search-row")){suggestItems=[];renderSuggest();}});
 
-      const quick=["304","region:africa","840","356","076","036","392","364"];
-      $("#quickChips").innerHTML=quick.map((id)=>`<button class="chip" type="button" data-add="${id}">${esc(catalog.get(id).name)}</button>`).join("");
+      const quick=["region:europe","region:africa","region:asia","region:north-america","region:south-america","region:oceania","region:eu27","304","840"];      $("#quickChips").innerHTML=quick.map((id)=>`<button class="chip" type="button" data-add="${id}">${esc(catalog.get(id).name)}</button>`).join("");
       $("#quickChips").addEventListener("click",(e)=>{const b=e.target.closest("[data-add]");if(b){addLayer(b.dataset.add);fitLayers();}});
-      const presets=[["greenland-africa","Greenland vs Africa"],["russia-usa","Russia vs USA"],["india-brazil","India vs Brazil"],["japan-uk","Japan vs UK"],["australia-usa","Australia vs USA"]];
-      $("#presetChips").innerHTML=presets.map(([id,label])=>`<button class="chip" type="button" data-preset="${id}">${label}</button>`).join("");
+      const presets=[["usa-europe","USA vs Europe"],["eu-usa","EU vs USA"],["greenland-africa","Greenland vs Africa"],["russia-usa","Russia vs USA"],["india-brazil","India vs Brazil"],["japan-uk","Japan vs UK"],["australia-usa","Australia vs USA"]];      $("#presetChips").innerHTML=presets.map(([id,label])=>`<button class="chip" type="button" data-preset="${id}">${label}</button>`).join("");
       $("#presetChips").addEventListener("click",(e)=>{const b=e.target.closest("[data-preset]");if(b)loadPreset(b.dataset.preset);});
 
       $("#layerList").addEventListener("click",(e)=>{
@@ -1790,7 +1866,14 @@
       loadingEl.innerHTML=`<div class="error-box"><h3 style="margin-top:0">Could not load map data</h3><p style="color:var(--muted)">${esc(err.message||"Network error")}. Check your connection and retry.</p><button class="btn btn-primary" id="retryBtn">Retry</button></div>`;
       $("#retryBtn").onclick=()=>{loadingEl.innerHTML=`<div style="text-align:center"><div class="loader" style="margin:0 auto 14px"></div><p style="margin:0;color:var(--muted)">Loading open world boundaries…</p></div>`;init();};
     }
-
+    const PRESET_KEYS=["greenland-africa","russia-usa","india-brazil","japan-uk","australia-usa","usa-europe","eu-usa"];
+    const PRESET_ALIASES={"usa-vs-europe":"usa-europe","us-vs-europe":"usa-europe","europe-vs-usa":"usa-europe","usa-vs-eu":"eu-usa","eu-vs-usa":"eu-usa","greenland-vs-africa":"greenland-africa"};
+    function presetFromURL(){
+      const raw=new URLSearchParams(location.search).get("preset");
+      if(!raw)return null;
+      const key=PRESET_ALIASES[raw]||raw;
+      return PRESET_KEYS.indexOf(key)>=0?key:null;
+    }
     async function init(){
       try{
         if(typeof d3==="undefined"||typeof topojson==="undefined")throw new Error("Required libraries failed to load");
@@ -1798,9 +1881,10 @@
         landFeature=topojson.feature(atlas,atlas.objects.land||atlas.objects.countries);
         borderMesh=topojson.mesh(atlas,atlas.objects.countries,(a,b)=>a!==b);
         buildCatalog();bindUI();resize();renderSaved();
+        const urlPreset=presetFromURL();
         const hash=location.hash.match(/#c=([^&]+)/);
-        if(hash){const data=decodeState(hash[1]);if(data)restore(data,true);else loadPreset("greenland-africa");}
-        else loadPreset("greenland-africa");
+        if(hash){const data=decodeState(hash[1]);if(data)restore(data,true);else loadPreset(urlPreset||"greenland-africa");}
+        else loadPreset(urlPreset||"greenland-africa");
         loadingEl.style.display="none";
         toast("Tip: drag a country toward the equator to reveal its true size.");
       }catch(err){showError(err);}
