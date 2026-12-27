@@ -761,6 +761,29 @@
       });
       return {type:"Feature",properties:{name:def.name},geometry:{type:"MultiPolygon",coordinates:polys}};
     }
+        const ALIASES = {
+      "United States of America":["usa","us","united states","america"],
+      "United Kingdom":["uk","britain","great britain","england"],
+      "Russia":["russian federation"],
+      "Iran":["persia"],
+      "South Korea":["korea"],
+      "Czechia":["czech republic"],
+      "Côte d'Ivoire":["ivory coast"],
+      "Myanmar":["burma"],
+      "Timor-Leste":["east timor"],
+      "eSwatini":["swaziland"],
+      "Macedonia":["north macedonia"],
+      "Dem. Rep. Congo":["drc","dr congo"],
+      "United Arab Emirates":["uae"],
+      "Bosnia and Herz.":["bosnia"],
+      "Central African Rep.":["central african republic"],
+      "Dominican Rep.":["dominican republic"],
+      "Eq. Guinea":["equatorial guinea"],
+      "W. Sahara":["western sahara"],
+      "S. Sudan":["south sudan"],
+      "Fr. S. Antarctic Lands":["french southern territories"],
+      "Australia":["aus","aussie"]
+    };
 
       // Total area (km²) — CIA World Factbook / UN (land + inland water).
     // A few published totals also include territorial sea (see Method note).
