@@ -544,7 +544,7 @@
           </div>
         </div>
         <div class="hero-stats" aria-label="Product highlights">
-          <div class="stat"><b id="statCountries">249</b><span>country & region shapes</span></div>
+          <div class="stat"><b id="statCountries">250</b><span>country & region shapes</span></div>
           <div class="stat"><b>0</b><span>API keys required</span></div>
           <div class="stat"><b>100%</b><span>client-side & exportable</span></div>
         </div>
@@ -590,7 +590,8 @@
             <h3>Data & limitations</h3>
             <p style="color:var(--muted)">Continent shapes are unions of their member countries. Europe includes European Russia, approximated by clipping Russia at 60°E (the Ural line); Asia takes the eastern side. Overseas territories are excluded from Europe by a geographic window, so metropolitan France — not French Guiana — is drawn. Computed continent areas run 0.1–5% below official totals because Natural Earth coastlines are generalized.</p>
             <p style="color:var(--muted)">Headline area figures are official total areas (land plus inland water, including ice sheets), sourced from the CIA World Factbook, UN Statistics and Statistics Greenland — the standard convention for country size. Visual boundaries use Natural Earth 1:50m public-domain data. Because those boundaries are generalized, the spherical area computed from them can differ slightly from the official total (e.g., Greenland: 2,154,819 km² computed vs 2,166,086 km² official). For a few countries (e.g., the United States) the published total also includes territorial sea, which the coastline outline does not draw. Figures are intended for education and visual comparison, not legal or survey use.</p>         </div>
-        </div>
+                        <p style="color:var(--muted)">The "Contiguous US (lower 48)" shape is the Natural Earth United States outline with Alaska, the Aleutians and Hawaii removed polygon by polygon; its computed area is 7,933,101 km² against the Census total of 8,080,464 km² (−1.8%). Headline labels always use the official total.</p>
+          </div>
       </section>
 
       <section id="faq" class="content-section" aria-labelledby="faq-title">
@@ -761,6 +762,22 @@
       });
       return {type:"Feature",properties:{name:def.name},geometry:{type:"MultiPolygon",coordinates:polys}};
     }
+        /* ---------- Contiguous US ("lower 48") = USA minus Alaska & Hawaii ---------- */
+    function buildLower48Feature(features){
+      const polys=[];
+      features.forEach((f)=>{
+        if(String(f.id)!=="840")return;
+        polygonsOf(f).forEach((item)=>{
+          const lon=item.c[0], lat=item.c[1];
+          const isAlaska = lat>49;                 // Alaska + Aleutians (both sides of 180°)
+          const isHawaii = lat<25 && lon<-150;
+          if(isAlaska||isHawaii)return;
+          polys.push(item.p);
+        });
+      });
+      if(!polys.length)return null;
+      return {type:"Feature",properties:{name:"Contiguous US (lower 48)"},geometry:{type:"MultiPolygon",coordinates:polys}};
+    }
         const ALIASES = {
       "United States of America":["usa","us","united states","america"],
       "United Kingdom":["uk","britain","great britain","england"],
@@ -919,6 +936,7 @@
       "region:americas": 42549000,
       "region:oceania": 8525989,
       "region:eu27": 4233262,             // Eurostat, EU-27
+      "region:lower48": 8080464,          // Contiguous US (48 states + DC), Census total
       "012": 2381741,   // Algeria
       "434": 1759540,   // Libya
       "818": 1001450,   // Egypt
@@ -1222,7 +1240,19 @@
           aliases:def.aliases||[]
         });
       });
-
+      const l48=buildLower48Feature(fc.features);
+      if(l48){
+        const calc=featureArea(l48);
+        const official=OFFICIAL_AREAS_KM2["region:lower48"];
+        catalog.set("region:lower48",{
+          id:"region:lower48", name:"Contiguous US (lower 48)", kind:"Region", feature:l48,
+          centroid:d3.geoCentroid(l48),
+          area:official!==undefined?official:calc,
+          isOfficial:official!==undefined,
+          _calcArea:calc,
+          aliases:["lower 48","lower48","contiguous us","contiguous united states","48 states","usa without alaska"]
+        });
+      }
       $("#statCountries").textContent = String(catalog.size);
     }
     function serialize(){
@@ -1598,7 +1628,13 @@
         const e=add("region:eu27",{color:"#3b82f6",lon:18,lat:52,opacity:60});
         const u=add("840",{color:"#a3e635",lon:18,lat:52,opacity:55});
         state.referenceId=e.id;state.selectedId=u.id;
-        state.meta={title:"European Union vs USA — True Size Comparison",description:"The United States is about 2.32 times larger than the EU-27."};}else{
+        state.meta={title:"European Union vs USA — True Size Comparison",description:"The United States is about 2.32 times larger than the EU-27."};
+      }else if(name==="lower48-europe"){
+        const e=add("region:europe",{color:"#f59e0b",lon:18,lat:52,opacity:55});
+        const u=add("region:lower48",{color:"#22d3ee",lon:18,lat:52,opacity:60});
+        state.referenceId=e.id;state.selectedId=u.id;
+        state.meta={title:"Lower 48 vs Europe — True Size Comparison",description:"The contiguous United States (48 states + DC) rotated onto Europe at the same latitude. Europe is about 26% larger."};
+      }else{
         const a=add("036",{color:"#a3e635",lon:-20,lat:-25,opacity:70});
         const u=add("840",{color:"#22d3ee",lon:20,lat:10,opacity:65});
         state.referenceId=u.id;state.selectedId=a.id;
@@ -1747,9 +1783,9 @@
       });
       document.addEventListener("click",(e)=>{if(!e.target.closest(".search-row")){suggestItems=[];renderSuggest();}});
 
-      const quick=["region:europe","region:africa","region:asia","region:north-america","region:south-america","region:oceania","region:eu27","304","840"];      $("#quickChips").innerHTML=quick.map((id)=>`<button class="chip" type="button" data-add="${id}">${esc(catalog.get(id).name)}</button>`).join("");
+      const quick=["region:europe","region:lower48","region:africa","region:asia","region:north-america","region:south-america","region:oceania","region:eu27","304","840"];
       $("#quickChips").addEventListener("click",(e)=>{const b=e.target.closest("[data-add]");if(b){addLayer(b.dataset.add);fitLayers();}});
-      const presets=[["usa-europe","USA vs Europe"],["eu-usa","EU vs USA"],["greenland-africa","Greenland vs Africa"],["russia-usa","Russia vs USA"],["india-brazil","India vs Brazil"],["japan-uk","Japan vs UK"],["australia-usa","Australia vs USA"]];      $("#presetChips").innerHTML=presets.map(([id,label])=>`<button class="chip" type="button" data-preset="${id}">${label}</button>`).join("");
+      const presets=[["usa-europe","USA vs Europe"],["lower48-europe","Lower 48 vs Europe"],["eu-usa","EU vs USA"],["greenland-africa","Greenland vs Africa"],["russia-usa","Russia vs USA"],["india-brazil","India vs Brazil"],["japan-uk","Japan vs UK"],["australia-usa","Australia vs USA"]];
       $("#presetChips").addEventListener("click",(e)=>{const b=e.target.closest("[data-preset]");if(b)loadPreset(b.dataset.preset);});
 
       $("#layerList").addEventListener("click",(e)=>{
@@ -1889,9 +1925,9 @@
       loadingEl.innerHTML=`<div class="error-box"><h3 style="margin-top:0">Could not load map data</h3><p style="color:var(--muted)">${esc(err.message||"Network error")}. Check your connection and retry.</p><button class="btn btn-primary" id="retryBtn">Retry</button></div>`;
       $("#retryBtn").onclick=()=>{loadingEl.innerHTML=`<div style="text-align:center"><div class="loader" style="margin:0 auto 14px"></div><p style="margin:0;color:var(--muted)">Loading open world boundaries…</p></div>`;init();};
     }
-    const PRESET_KEYS=["greenland-africa","russia-usa","india-brazil","japan-uk","australia-usa","usa-europe","eu-usa"];
-    const PRESET_ALIASES={"usa-vs-europe":"usa-europe","us-vs-europe":"usa-europe","europe-vs-usa":"usa-europe","usa-vs-eu":"eu-usa","eu-vs-usa":"eu-usa","greenland-vs-africa":"greenland-africa"};
-    function presetFromURL(){
+    const PRESET_KEYS=["greenland-africa","russia-usa","india-brazil","japan-uk","australia-usa","usa-europe","eu-usa","lower48-europe"];
+    const PRESET_ALIASES={"usa-vs-europe":"usa-europe","us-vs-europe":"usa-europe","europe-vs-usa":"usa-europe","usa-vs-eu":"eu-usa","eu-vs-usa":"eu-usa","greenland-vs-africa":"greenland-africa","lower-48-vs-europe":"lower48-europe","lower48-vs-europe":"lower48-europe","lower-48-europe":"lower48-europe","contiguous-us-vs-europe":"lower48-europe","europe-vs-lower-48":"lower48-europe"};
+      function presetFromURL(){
       const raw=new URLSearchParams(location.search).get("preset");
       if(!raw)return null;
       const key=PRESET_ALIASES[raw]||raw;
