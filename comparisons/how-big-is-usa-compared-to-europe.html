@@ -85,9 +85,9 @@
 .ex-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.9rem;padding:8px 12px;border-radius:10px}
 .ex-links a:hover,.ex-links a[aria-current="page"]{color:var(--text);background:var(--surface2)}
 .ex-cta {
-  background: linear-gradient(135deg, #22d3ee, #3b82f6);
-  color: #03101c; 
-  text-shadow: none;
+  background: linear-gradient(135deg, #22d3ee, #3b82f6) !important;
+  color: #03101c !important; 
+  text-shadow: none !important;
   font-weight: 800;
   padding: 9px 16px;
   border-radius: 11px;
@@ -99,16 +99,14 @@
 }
 .ex-cta:hover {
   filter: brightness(0.9);
-  color: #03101c;
+  color: #03101c !important;
 }
 
 .ex-page[data-theme="paper"] .ex-mnav .ex-cta {
-  color: #ffffff;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  color: #03101c !important;
 }
 .ex-page[data-theme="paper"] .ex-mnav .ex-cta:hover {
-  color: #ffffff;
-  filter: brightness(1.1);
+  color: #03101c !important;
 }
 .ex-theme-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line2);background:var(--surface2);color:var(--text);display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
 .ex-theme-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -200,15 +198,22 @@
   filter: brightness(0.9);
   color: #03101c;
 }
+.ex-btn-primary {
+  background: linear-gradient(135deg, var(--cyan), var(--blue)) !important;
+  color: #03101c !important; 
+}
+.ex-btn-primary:hover {
+  filter: brightness(0.9);
+  color: #03101c !important;
+}
 .ex-page[data-theme="paper"] .ex-btn-primary {
-  color: #ffffff;
+  color: #ffffff !important;
   text-shadow: 0 1px 2px rgba(0,0,0,0.3);
 }
 .ex-page[data-theme="paper"] .ex-btn-primary:hover {
-  color: #ffffff;
+  color: #ffffff !important;
   filter: brightness(1.1);
 }
-
 .ex-btn-amber{background:linear-gradient(135deg,var(--amber),var(--coral));color:#1a0b02}
 .ex-btn-ghost{border-color:var(--line2);color:var(--text)}
 .ex-hr{border:0;border-top:1px solid var(--line2);margin:28px 0}
