@@ -503,11 +503,7 @@
             <div class="chips" id="presetChips"></div>
           </div>
 
-          <div class="panel">
-            <p class="panel-title">Page metadata for exports</p>
-            <div class="control" style="margin-bottom:8px"><label for="metaTitle">Title</label><input class="input" id="metaTitle" value="Greenland vs Africa — True Size Comparison" /></div>
-            <div class="control"><label for="metaDesc">Description</label><textarea id="metaDesc">An interactive, distortion-aware comparison of country areas built with TrueScale Atlas.</textarea></div>
-          </div>
+    
 
           <div class="panel">
             <p class="panel-title">Saved comparisons</p>
@@ -1263,6 +1259,31 @@
         settings:{...state.settings}, meta:{...state.meta}, view:{...state.view}
       };
     }
+    function autoGenerateMeta() {
+  const visible = state.layers.filter(l => l.visible);
+  if (visible.length === 0) {
+    state.meta = {
+      title: "TrueScale Atlas — Interactive Map",
+      description: "A distortion-aware country size comparison built with TrueScale Atlas."
+    };
+    return;
+  }
+  
+  const names = visible.map(l => l.name).join(" vs ");
+const title = visible.length > 2 
+  ? `${names} and more — True Size Comparison`
+  : `${names} — True Size Comparison`;
+  
+  const areas = visible.map(l => {
+    const entry = catalog.get(l.sourceId);
+    return `${l.name} (${fmtArea(entry.area)})`;
+  }).join(", ");
+  
+  state.meta = {
+    title: title,
+    description: `True-size comparison of ${areas}. Built with TrueScale Atlas — drag countries across the globe to see their real areas without Mercator distortion.`
+  };
+}
     function restore(data, fit){
       if(!data||!Array.isArray(data.layers))return;
       state.layers=data.layers.map((l)=>({...l,_cacheKey:null,_geom:null})).filter((l)=>catalog.has(l.sourceId));
@@ -1290,12 +1311,12 @@
         lon:opts.lon??entry.centroid[0], lat:opts.lat??entry.centroid[1], rotation:opts.rotation??0,
         _cacheKey:null,_geom:null
       };
-      state.layers.push(layer); state.selectedId=layer.id; if(!state.referenceId)state.referenceId=layer.id;
+      state.layers.push(layer);autoGenerateMeta(); state.selectedId=layer.id; if(!state.referenceId)state.referenceId=layer.id;
       syncAll(); scheduleRender(); return layer;
     }
     function removeLayer(id){
       const idx=state.layers.findIndex((l)=>l.id===id); if(idx<0)return;
-      pushHistory(); const [removed]=state.layers.splice(idx,1);
+      pushHistory(); const [removed]=state.layers.splice(idx,1);autoGenerateMeta();
       if(state.selectedId===id)state.selectedId=state.layers[Math.min(idx,state.layers.length-1)]?.id||null;
       if(state.referenceId===id)state.referenceId=state.layers[0]?.id||null;
       syncAll();scheduleRender();
@@ -1497,8 +1518,6 @@
       $("#gratToggle").checked=state.settings.graticule;
       $("#themeSelect").value=state.settings.theme;
       $("#unitSelect").value=state.settings.units;
-      $("#metaTitle").value=state.meta.title;
-      $("#metaDesc").value=state.meta.description;
     }
     function syncAll(){renderLayerList();syncControls();updateInsight();updateLegend();scheduleRender();}
 
@@ -1599,47 +1618,41 @@
       pushHistory();
       state.layers=[];state.selectedId=null;state.referenceId=null;colorSeq=0;
       const add=(id,opts)=>{const e=catalog.get(id);if(!e)return;const l={id:"l"+(++layerSeq),sourceId:id,name:e.name,color:opts.color||PALETTE[colorSeq++%PALETTE.length],opacity:opts.opacity??70,stroke:1.5,visible:true,lon:opts.lon??e.centroid[0],lat:opts.lat??e.centroid[1],rotation:opts.rotation??0,_cacheKey:null,_geom:null};state.layers.push(l);return l;};
-      if(name==="greenland-africa"){
-        const a=add("region:africa",{color:"#22d3ee",lon:18,lat:3,opacity:55});
-        const g=add("304",{color:"#f59e0b",lon:18,lat:12,rotation:-18,opacity:82});
-        state.referenceId=a.id;state.selectedId=g.id;
-        state.meta={title:"Greenland vs Africa — True Size Comparison",description:"Greenland moved toward the equator reveals how much smaller it is than Africa."};
-      }else if(name==="russia-usa"){
+if(name==="greenland-africa"){
+  const a=add("region:africa",{color:"#22d3ee",lon:18,lat:3,opacity:55});
+  const g=add("304",{color:"#f59e0b",lon:18,lat:12,rotation:-18,opacity:82});
+  state.referenceId=a.id;state.selectedId=g.id;
+}else if(name==="russia-usa"){
         const r=add("643",{color:"#e879f9",lon:20,lat:25,opacity:65});
         const u=add("840",{color:"#a3e635",lon:-20,lat:5,opacity:70});
         state.referenceId=r.id;state.selectedId=u.id;
-        state.meta={title:"Russia vs United States — True Size Comparison",description:"Comparing Russia and the United States at similar latitudes."};
       }else if(name==="india-brazil"){
         const i=add("356",{color:"#f59e0b",lon:0,lat:10,opacity:75});
         const b=add("076",{color:"#2dd4bf",lon:-35,lat:-8,opacity:65});
         state.referenceId=b.id;state.selectedId=i.id;
-        state.meta={title:"India vs Brazil — True Size Comparison",description:"India and Brazil compared with distortion-aware geometry."};
       }else if(name==="japan-uk"){
         const j=add("392",{color:"#ff5a5f",lon:10,lat:35,opacity:80});
         const u=add("826",{color:"#3b82f6",lon:-15,lat:52,opacity:80});
         state.referenceId=u.id;state.selectedId=j.id;
-        state.meta={title:"Japan vs United Kingdom — True Size Comparison",description:"Island nations compared without Mercator exaggeration."};
             }else if(name==="usa-europe"){
         const e=add("region:europe",{color:"#f59e0b",lon:18,lat:52,opacity:55});
         const u=add("840",{color:"#22d3ee",lon:18,lat:52,opacity:60});
         state.referenceId=e.id;state.selectedId=u.id;
-        state.meta={title:"USA vs Europe — True Size Comparison",description:"The United States rotated onto Europe at the same latitude. Europe is only about 3.5% larger."};
       }else if(name==="eu-usa"){
         const e=add("region:eu27",{color:"#3b82f6",lon:18,lat:52,opacity:60});
         const u=add("840",{color:"#a3e635",lon:18,lat:52,opacity:55});
         state.referenceId=e.id;state.selectedId=u.id;
-        state.meta={title:"European Union vs USA — True Size Comparison",description:"The United States is about 2.32 times larger than the EU-27."};
       }else if(name==="lower48-europe"){
         const e=add("region:europe",{color:"#f59e0b",lon:18,lat:52,opacity:55});
         const u=add("region:lower48",{color:"#22d3ee",lon:18,lat:52,opacity:60});
         state.referenceId=e.id;state.selectedId=u.id;
-        state.meta={title:"Lower 48 vs Europe — True Size Comparison",description:"The contiguous United States (48 states + DC) rotated onto Europe at the same latitude. Europe is about 26% larger."};
       }else{
         const a=add("036",{color:"#a3e635",lon:-20,lat:-25,opacity:70});
         const u=add("840",{color:"#22d3ee",lon:20,lat:10,opacity:65});
         state.referenceId=u.id;state.selectedId=a.id;
-        state.meta={title:"Australia vs United States — True Size Comparison",description:"Australia and the United States at comparable latitudes."};
       }
+            autoGenerateMeta();
+
       applySettingsToUI();syncAll();fitLayers();
     }
     function randomize(){
@@ -1655,7 +1668,7 @@
         state.layers.push(l);
       }
       state.selectedId=state.layers[0].id;state.referenceId=state.layers[0].id;
-      state.meta.title="Random True Size Comparison";
+autoGenerateMeta();
       applySettingsToUI();syncAll();fitLayers();
     }
 
@@ -1834,8 +1847,6 @@
       $("#randomBtn").onclick=randomize;
       $("#resetBtn").onclick=()=>loadPreset("greenland-africa");
       $("#undoBtn").onclick=undo;$("#undoBtn").disabled=true;
-      $("#metaTitle").addEventListener("input",(e)=>state.meta.title=e.target.value);
-      $("#metaDesc").addEventListener("input",(e)=>state.meta.description=e.target.value);
 
       $("#saveBtn").onclick=()=>{
         const name=$("#saveName").value.trim()||state.meta.title||"Untitled comparison";
