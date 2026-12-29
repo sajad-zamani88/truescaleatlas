@@ -8,6 +8,28 @@
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="theme-color" content="#061826" />
   <link rel="canonical" href="https://truescaleatlas.com" />
+  <script>
+  // Prevent hash URLs from being indexed
+  if (location.hash && location.hash.startsWith('#c=')) {
+    // Update canonical to homepage (without hash)
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.href = 'https://truescaleatlas.com/';
+    }
+    
+    // Add noindex meta tag
+    var meta = document.createElement('meta');
+    meta.name = 'robots';
+    meta.content = 'noindex, follow';
+    document.head.appendChild(meta);
+    
+    // Also update existing robots meta if exists
+    var existingMeta = document.querySelector('meta[name="robots"]');
+    if (existingMeta) {
+      existingMeta.content = 'noindex, follow';
+    }
+  }
+</script>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TrueScale Atlas — See Countries at Their True Size" />
   <meta property="og:description" content="A tool to compare the size of countries and continents in real size. Free, live outputs and get output in a variety of formats" />
